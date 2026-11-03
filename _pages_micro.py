@@ -3,19 +3,19 @@
 
 MICRO = [
 {
- "key":"lipodem", "sources":[("Lipedema — StatPearls, NCBI Bookshelf","https://www.ncbi.nlm.nih.gov/books/NBK573066/"),("Türkiye Lenfödem ve Lipödem Derneği","https://lenfodemdernegi.org.tr/")],
+ "key":"lipodem", "modified":{"tr":"2026-11-03"}, "sources":[("Lipedema — StatPearls, NCBI Bookshelf","https://www.ncbi.nlm.nih.gov/books/NBK573066/"),("Türkiye Lenfödem ve Lipödem Derneği","https://lenfodemdernegi.org.tr/")],
  "authority":"Lipödem cerrahisi, lenfatik sistemi koruyan liposuction tekniklerine hâkimiyet gerektirir. Doç. Dr. Acartürk, Pittsburgh Üniversitesi'nde yağ dokusu ve kök hücre teknolojileri üzerine çalışmış ilk Türk plastik cerrahlardan biridir; aynı zamanda lenfödem mikrocerrahisi yapan bir cerrah olarak lenfatik anatomiye günlük pratikte hâkimdir. Bu iki alanın birleşimi, lipödem cerrahisinde dokunun korunarak çalışılmasını mümkün kılar.",
  "creds":["Avrupa Lenfatik Mikrocerrahi Grubu çalışmalarına katılım","Pittsburgh Üniversitesi'nde yağ dokusu ve kök hücre araştırmaları","Dünya Lenfödem Kongresi'nde bildiri sunumu"], "slug":"lipodem-cerrahisi.html", "prio":"0.9",
  "crumb":"Lipödem Cerrahisi",
  # HUB sayfasi: ticari sorguyu ("lipodem ameliyati/cerrahisi/operasyonu") sahiplenir.
  # "nedir", "belirtileri", "evreleri" cikarildi — ucunun de adanmis uydu sayfasi var
  # (lipodem-nedir, lipodem-belirtileri, lipodem-evreleri) ve hub onlarla yarisiyordu.
- "title":"Lipödem Cerrahisi: WAL ve PAL ile Lipödem Ameliyatı | Doç. Dr. T. Oğuz Acartürk",
- "ogtitle":"Lipödem Cerrahisi: WAL ve PAL ile Lipödem Ameliyatı",
- "desc":"Lipödem ameliyatı nasıl yapılır? Lenfatik koruyucu WAL ve PAL liposuction teknikleri, kimlere uygundur, iyileşme süreci ve cerrahi sonrası beklentiler.",
+ "title":"Lipödem Ameliyatı İzmir: WAL ve PAL Liposuction | Doç. Dr. T. Oğuz Acartürk",
+ "ogtitle":"İzmir'de lipödem ameliyatı: WAL ve PAL liposuction",
+ "desc":"İzmir'de lipödem ameliyatı: lenfatik koruyucu WAL ve PAL liposuction, kimlere uygundur, kaç seans gerekir, iyileşme süreci. Doç. Dr. T. Oğuz Acartürk, Bayraklı.",
  "eyebrow":"Mikrocerrahi Programı",
- "h1":"Lipödem cerrahisi ve ameliyat süreci",
- "lead":"Lipödem, neredeyse yalnızca kadınlarda görülen, bacaklarda ve sıklıkla kollarda simetrik yağ birikimiyle seyreden kronik bir hastalıktır. Diyet ve egzersize direnç gösterir, dokunmakla ağrı yapar ve zamanla yürüyüşü bozar. Kilo problemi değildir; tanınması gereken bir hastalıktır.",
+ "h1":"İzmir'de lipödem ameliyatı ve cerrahi süreç",
+ "lead":"Lipödem, neredeyse yalnızca kadınlarda görülen, bacaklarda ve sıklıkla kollarda simetrik yağ birikimiyle seyreden kronik bir hastalıktır. Diyet ve egzersize direnç gösterir, dokunmakla ağrı yapar ve zamanla yürüyüşü bozar. Kilo problemi değildir; tanınması gereken bir hastalıktır. Doç. Dr. Tahsin Oğuz Acartürk, İzmir Bayraklı'da lipödemin cerrahi tedavisini lenfatik yapıları koruyan liposuction teknikleriyle uygulamaktadır.",
  "watopic":"lipödem tedavisi",
  "about":"Lipödem", "aboutType":"MedicalCondition",
  "card":"Lipödem cerrahisi", "cardsub":"Lenfatik koruyucu liposuction ile ağrı ve hacim azaltma",
@@ -66,6 +66,7 @@ MICRO = [
     ("6. ADIM — 3–6 AY","Son şekil bu dönemde oturur. Ağrıdaki azalma çoğu hastada daha erken fark edilir.")]),
    ("note","<strong>Şehir dışı ve yurt dışı hastalar için:</strong> Ön değerlendirme çevrim içi görüşme ve gönderdiğiniz görüntülerle yapılır. Ameliyat ve kontroller tek seyahat programına toplanacak şekilde planlanır, sonraki takipler çevrim içi sürdürülür.")]}],
  "faqs":[
+  ("İzmir'de lipödem ameliyatı için hangi doktora gidilir?","Lipödemin cerrahi tedavisi Plastik, Rekonstrüktif ve Estetik Cerrahi alanına girer; bası giysisi, lenf drenajı ve egzersiz gibi konservatif tedavi ise fizik tedavi hekimleri ve fizyoterapistlerle birlikte yürütülür. Doç. Dr. Tahsin Oğuz Acartürk, İzmir Bayraklı'da lenfatik yapıları koruyan WAL ve PAL liposuction teknikleriyle lipödem ameliyatı yapmaktadır. İlk görüşmede evre, tutulan bölgeler ve kaç seans gerekeceği değerlendirilir."),
   ("Lipödem ameliyatı estetik liposuction ile aynı şey mi?","Hayır. Lipödem cerrahisi tıbbi bir tedavidir; amaç hastalıklı yağ dokusunun lenfatik yapılar korunarak uzaklaştırılması ve ağrının azaltılmasıdır. Kanül seçimi, giriş yönleri, tümesan sıvı planı ve seans sayısı estetik liposuction'dan farklıdır."),
   ("Ameliyattan sonra ağrı geçer mi?","Hastaların büyük bölümünde dokunma hassasiyeti ve ağrıda belirgin azalma bildirilmektedir; bu çoğu zaman hacimdeki değişimden önce fark edilir. Ancak sonuç evreye ve kalan doku miktarına göre değişir, garanti edilemez."),
   ("Kaç seans gerekir?","Etkilenen alanın genişliğine ve evreye göre değişir. Güvenlik ve iyileşme kalitesi açısından geniş alanlar genellikle 2–3 seansa bölünür. Seanslar arasında en az birkaç hafta bırakılır."),

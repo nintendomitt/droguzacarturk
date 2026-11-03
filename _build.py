@@ -539,7 +539,11 @@ def main():
             if d:
                 os.makedirs(d, exist_ok=True)
             path = os.path.join(d, p["slug"]) if d else p["slug"]
-            open(path, "w", encoding="utf-8").write(render(m, lg, idx[lg], avail))
+            _h = render(m, lg, idx[lg], avail)
+            # /index.html, "/" ile ayni sayfa; GSC bunu "alternatif sayfa" sayiyordu.
+            # Ic linkler kok adrese gitsin (sinyal tek URL'de toplansin).
+            _h = _h.replace('href="index.html', 'href="./') if lg == "tr" else _h.replace('href="../index.html', 'href="../')
+            open(path, "w", encoding="utf-8").write(_h)
             total += 1
         if len(avail) > 1:
             print(f"  {p['slug']:42} {' '.join(avail)}")

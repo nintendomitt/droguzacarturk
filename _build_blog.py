@@ -297,8 +297,8 @@ def main():
     live.sort(key=lambda p: p["date"], reverse=True)
 
     for p in live:
-        open(f"blog/{p['slug']}.html","w",encoding="utf-8").write(render_post(p, index))
-    open("blog/index.html","w",encoding="utf-8").write(render_hub(live))
+        open(f"blog/{p['slug']}.html","w",encoding="utf-8").write(render_post(p, index).replace('href="../index.html', 'href="../'))
+    open("blog/index.html","w",encoding="utf-8").write(render_hub(live).replace('href="../index.html', 'href="../'))
 
     # sitemap'e ekle
     # Hub'in lastmod'u BUGUN degil, en yeni yazinin tarihi olmali. Bugunu yazarsak

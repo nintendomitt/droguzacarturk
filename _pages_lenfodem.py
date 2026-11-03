@@ -5,17 +5,17 @@ Turkce cikti: lenfodem-lipodem-cerrahisi.html (mevcut dosyanin uzerine yazilir)
 """
 
 LENFODEM = [{
- "key":"lenfodem", "modified":{"tr":"2026-09-27"}, "sources":[("Lymphedema — StatPearls, NCBI Bookshelf","https://www.ncbi.nlm.nih.gov/books/NBK537239/"),("Türkiye Lenfödem ve Lipödem Derneği","https://lenfodemdernegi.org.tr/")], "slug":"lenfodem-lipodem-cerrahisi.html", "prio":"1.0",
+ "key":"lenfodem", "modified":{"tr":"2026-11-03"}, "sources":[("Lymphedema — StatPearls, NCBI Bookshelf","https://www.ncbi.nlm.nih.gov/books/NBK537239/"),("Türkiye Lenfödem ve Lipödem Derneği","https://lenfodemdernegi.org.tr/")], "slug":"lenfodem-lipodem-cerrahisi.html", "prio":"1.0",
  "crumb":"Lenfödem ve Lipödem Cerrahisi",
  # HUB sayfasi: ticari sorguyu ("lenfodem tedavisi/cerrahisi/ameliyati") sahiplenir.
  # "nedir", "evreleri", "belirtileri" ifadeleri bilerek cikarildi — bunlarin
  # adanmis uydu sayfalari var ve hub onlarla ayni sorguda yarisiyordu.
- "title":"Lenfödem Tedavisi: Cerrahi Yöntemler ve LVA | Doç. Dr. T. Oğuz Acartürk",
- "ogtitle":"Lenfödem Tedavisi: Cerrahi Yöntemler ve LVA",
- "desc":"Lenfödem nasıl tedavi edilir? LVA (lenfovenöz anastomoz), vaskülarize lenf nodu transferi ve azaltıcı cerrahi seçenekleri. Pittsburgh Üniversitesi doçenti Doç. Dr. T. Oğuz Acartürk tarafından hazırlanmış cerrahi tedavi rehberi.",
+ "title":"Lenfödem Tedavisi İzmir: Lenfödem Ameliyatı (LVA) | Doç. Dr. T. Oğuz Acartürk",
+ "ogtitle":"İzmir'de lenfödem tedavisi ve lenfödem ameliyatı",
+ "desc":"İzmir'de lenfödem tedavisi: bası tedavisi ve lenf drenajından LVA ile lenf bezi nakline kadar seçenekler, evreler ve iyileşme. Doç. Dr. T. Oğuz Acartürk, Bayraklı.",
  "eyebrow":"Mikrocerrahi Programı",
- "h1":"Lenfödem tedavisi ve cerrahi seçenekler",
- "lead":"Lenfödem, ömür boyu yalnızca bandaj ve masajla idare edilmesi gereken bir durum değildir. Erken evrelerden itibaren mikrocerrahi ile tedavi edilebilen bir hastalıktır. Bu sayfa; evreleme, tanı yöntemleri, cerrahi seçenekler ve iyileşme sürecine dair sorularınızı yanıtlamak için hazırlanmıştır.",
+ "h1":"İzmir'de lenfödem tedavisi ve cerrahisi",
+ "lead":"Lenfödem tedavisi iki basamaklıdır: bası tedavisi, lenf drenajı ve egzersizden oluşan <strong>konservatif tedavi</strong> ile uygun hastalarda lenf akışını yeniden kurmayı hedefleyen <strong>mikrocerrahi</strong> (LVA ve lenf bezi nakli). Doç. Dr. Tahsin Oğuz Acartürk, İzmir Bayraklı'da lenfödemin cerrahi tedavisini uygulamaktadır. Bu sayfa; tedavi planı, evreleme, tanı, cerrahi seçenekler ve iyileşme sürecine dair sorularınızı yanıtlar.",
  "watopic":"lenfödem tedavisi",
  "about":"Lenfödem", "aboutType":"MedicalCondition",
  "card":"Lenfödem cerrahisi", "cardsub":"LVA, lenf nodu transferi ve azaltıcı cerrahi",
@@ -31,6 +31,15 @@ LENFODEM = [{
           "Avrupa Lenfatik Mikrocerrahi Grubu çalışmalarına katılım",
           "Mikrocerrahide doku kaybı oranı %1"],
  "sections":[
+  {"id":"plan","tag":"Tedavi planı","h2":"İzmir'de lenfödem tedavisi nasıl planlanır?","body":[
+   "Lenfödem tedavisi tek bir yöntemden değil, birbirini tamamlayan basamaklardan oluşur. Konservatif tedavi ve cerrahi birbirinin alternatifi değil, aynı planın parçalarıdır.",
+   ("steps",[
+    ("1. MUAYENE VE ÖLÇÜM","Şişliğin yeri, süresi ve evresi değerlendirilir; iki uzvun çevre ölçümleri karşılaştırılır."),
+    ("2. GÖRÜNTÜLEME","Lenfosintigrafi ve gerektiğinde ICG lenfografi ile lenf akışı haritalanır; cerrahiye uygun lenf kanalları belirlenir."),
+    ("3. KONSERVATİF TEDAVİ","Bası giysisi veya bandaj, manuel lenf drenajı, egzersiz ve cilt bakımı. Bu basamak fizik tedavi hekimleri ve lenfödem fizyoterapistleriyle birlikte yürütülür."),
+    ("4. CERRAHİ DEĞERLENDİRME","Konservatif tedaviye rağmen ilerleyen ya da tekrarlayan enfeksiyon yapan lenfödemde LVA, lenf bezi nakli veya azaltıcı cerrahi değerlendirilir."),
+    ("5. TAKİP","Ameliyat sonrası bası tedavisi ve düzenli ölçümlerle sonuç izlenir.")]),
+   ("note","Erken evrede başlanan tedavi, hem konservatif yöntemlerin hem de cerrahinin etkisini artırır. Hangi basamağın ne zaman uygulanacağı muayene ve görüntüleme sonrası kişiye özel belirlenir.")]},
   {"id":"nedir","tag":"Temel Bilgi","h2":"Lenfödem nedir, neden oluşur?","body":[
    "Lenf sistemi, dokular arasında biriken protein yüklü sıvıyı toplayıp dolaşıma geri kazandıran ince bir kanal ağıdır. Bu ağda tıkanıklık ya da hasar oluştuğunda sıvı dokuda birikir; ortaya çıkan kalıcı şişliğe <strong>lenfödem</strong> denir.",
    ("h3","Başlıca nedenler"),

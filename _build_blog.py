@@ -195,7 +195,7 @@ def author_box(post):
 Plastik, Rekonstrüktif ve Estetik Cerrahi · Ağız, Yüz ve Çene Cerrahisi üst uzmanlığı ·
 Pittsburgh Üniversitesi Baş–Boyun Onarımları eski Direktörü · 600+ mikrocerrahi vaka.
 <br><span style="color:var(--muted);font-size:.9rem">Yayın: {tr_date(post['date'])} ·
-Son tıbbi inceleme: {tr_date(post['date'])}</span></p></div>
+Son tıbbi inceleme: {tr_date(post.get('updated', post['date']))}</span></p></div>
 </div></div></section>"""
 
 def related_block(post, index):
@@ -208,6 +208,90 @@ def related_block(post, index):
     return (f'<section><div class="wrap"><div class="narrow prose">'
             f'<span class="tag">İlgili sayfalar</span><h2>Daha ayrıntılı bilgi</h2>'
             f'<div class="rel">{cards}</div></div></div></section>')
+
+# ---- Yazilar arasi baglantilar (Kasim 2026 blog denetimi) ----
+# Sorun: yazilar birbirine hic link vermiyordu; hizmet sayfalari da yazilara
+# link vermiyordu. Yazilara tek giris yolu /blog/ listesi ve sitemap'ti.
+# Search Console'da 28 yazinin "Kesfedildi - dizine eklenmemis" kalmasinin
+# baslica nedeni bu zayif ic baglanti. Her yaziya 4-5 ilgili yazi ve ana
+# rehber (para sayfasi) baglantisi eklenir.
+_STOP = set("nedir mi mı mu mü ne nasil nasıl ve ile sonrasi sonrası olur neden icin için hangi "
+            "gidilir bakar yapilir yapılır ise yarar iyi gelir olabilir kimlere uygun".split())
+
+def _kelimeler(post):
+    return {w for w in post["slug"].split("-") if len(w) > 2 and w not in _STOP}
+
+def _skor(a, b):
+    ra, rb = a.get("related", []), b.get("related", [])
+    sc = 0.0
+    if ra and rb and ra[0] == rb[0]:
+        sc += 3
+    sc += 1.5 * len(set(ra) & set(rb))
+    if a["cat"] == b["cat"]:
+        sc += 1
+    sc += 2 * len(_kelimeler(a) & _kelimeler(b))
+    return sc
+
+def ilgili_harita(live, n=4, alt_sinir=2, ust_sinir=6):
+    """Her yazi icin ilgili yazilar. Hicbir yazi 2'den az ic link almasin."""
+    harita = {}
+    for p in live:
+        adaylar = sorted((q for q in live if q["slug"] != p["slug"]),
+                         key=lambda q: (-_skor(p, q), q["slug"]))
+        harita[p["slug"]] = [q["slug"] for q in adaylar[:n]]
+    gelen = {p["slug"]: 0 for p in live}
+    for v in harita.values():
+        for s in v:
+            gelen[s] += 1
+    by = {p["slug"]: p for p in live}
+    for hedef in sorted(gelen, key=lambda s: gelen[s]):
+        while gelen[hedef] < alt_sinir:
+            verenler = sorted((p for p in live if p["slug"] != hedef
+                               and hedef not in harita[p["slug"]]
+                               and len(harita[p["slug"]]) < ust_sinir),
+                              key=lambda p: (-_skor(p, by[hedef]), p["slug"]))
+            if not verenler:
+                break
+            harita[verenler[0]["slug"]].append(hedef)
+            gelen[hedef] += 1
+    return harita
+
+def related_posts_block(post, harita, by):
+    sl = harita.get(post["slug"], [])
+    if not sl:
+        return ""
+    cards = "".join(f'<a href="{s}.html"><b>{by[s]["h1"]}</b><span>{by[s]["cat"]}</span></a>'
+                    for s in sl if s in by)
+    return (f'<section class="alt"><div class="wrap"><div class="narrow prose">'
+            f'<span class="tag">İlgili yazılar</span><h2>Bunlar da ilginizi çekebilir</h2>'
+            f'<div class="rel">{cards}</div></div></div></section>')
+
+# Ana rehber: yazinin bagli oldugu hizmet sayfasi. Lenfodem/lipodem yazilarinda
+# once para sayfasina (hub) baglanilir; capa metni hedef aramayi tasir.
+PILLAR_ONCELIK = ["lenfodem", "lipodem", "hidradenit", "mikrotia"]
+PILLAR_CAPA = {
+    "lenfodem": "İzmir'de lenfödem tedavisi ve cerrahisi",
+    "lipodem": "İzmir'de lipödem ameliyatı",
+    "hidradenit": "hidradenit (koltuk altı çıbanı) cerrahi tedavisi",
+    "mikrotia": "mikrotia kulak onarımı",
+    "bacakta-lenfodem": "bacakta lenfödem: belirtiler ve tedavi",
+    "kolda-lenfodem": "kolda lenfödem ve tedavisi",
+    "lenfodem-evreleri": "lenfödem evreleri",
+    "lenfodem-belirtileri": "lenfödem belirtileri",
+    "lenfodem-hangi-doktor": "lenfödeme hangi bölüm bakar",
+    "lenfodem-neden-olur": "lenfödem neden olur",
+    "lipodem-nedir": "lipödem nedir",
+    "lip-lift": "kepçe kulak ameliyatı",
+}
+
+def pillar_line(post, index):
+    rel = post.get("related", [])
+    key = next((k for k in PILLAR_ONCELIK if k in rel), rel[0] if rel else None)
+    if not key or key not in index:
+        return ""
+    capa = PILLAR_CAPA.get(key, index[key]["card"])
+    return (f'<p class="pillar" style="margin-top:14px;font-size:.92rem;color:var(--muted)">'
+            f'Bu yazı şu rehberin parçasıdır: <a href="../{index[key]["slug"]}" style="color:var(--primary);text-decoration:underline">{capa}</a></p>')
 
 def faq_block(post):
     if not post.get("faqs"): return ""
@@ -241,7 +325,7 @@ def jsonld_post(post, url):
                     for q,a in post["faqs"]]})
     return "\n".join(f'<script type="application/ld+json">{json.dumps(x,ensure_ascii=False)}</script>' for x in g)
 
-def render_post(post, index):
+def render_post(post, index, harita=None, by=None):
     url = f"{BASE}/blog/{post['slug']}.html"
     parts = [head(post["title"], post["desc"], url, post["ogtitle"], jsonld_post(post, url)),
              topbar_nav(),
@@ -251,12 +335,14 @@ def render_post(post, index):
 <span class="tag">{post["cat"]}</span>
 <h1>{post["h1"]}</h1>
 <p class="lead">{post["lead"]}</p>
+{pillar_line(post, index)}
 </div></div></section>''',
              body_html(post),
              faq_block(post),
              sources_block(post),
              author_box(post),
              related_block(post, index),
+             related_posts_block(post, harita or {}, by or {}),
              cta_block(post),
              '</main>', footer()]
     return "\n".join(parts)
@@ -296,21 +382,35 @@ def main():
     future = [p for p in BLOG if p["date"] > TODAY]
     live.sort(key=lambda p: p["date"], reverse=True)
 
+    harita = ilgili_harita(live)
+    by = {p["slug"]: p for p in live}
     for p in live:
-        open(f"blog/{p['slug']}.html","w",encoding="utf-8").write(render_post(p, index).replace('href="../index.html', 'href="../'))
+        open(f"blog/{p['slug']}.html","w",encoding="utf-8").write(render_post(p, index, harita, by).replace('href="../index.html', 'href="../'))
+
+    # Birlestirilen ikiz yazilarin eski adresleri hedefe yonlenir (bkz. _blog_birlesik.py).
+    # GitHub Pages sunucu tarafi 301 vermedigi icin: aninda yenileme + canonical.
+    from _blog import REDIRECTS
+    for eski, yeni in REDIRECTS.items():
+        hedef = f"{BASE}/blog/{yeni}.html"
+        open(f"blog/{eski}.html", "w", encoding="utf-8").write(
+            f'<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8">'
+            f'<title>Yönlendiriliyor…</title><link rel="canonical" href="{hedef}">'
+            f'<meta http-equiv="refresh" content="0; url={yeni}.html"></head>'
+            f'<body><p>Bu yazı güncellenerek <a href="{yeni}.html">yeni sayfasına</a> taşındı.</p>'
+            f'<script>location.replace("{yeni}.html")</script></body></html>')
     open("blog/index.html","w",encoding="utf-8").write(render_hub(live).replace('href="../index.html', 'href="../'))
 
     # sitemap'e ekle
     # Hub'in lastmod'u BUGUN degil, en yeni yazinin tarihi olmali. Bugunu yazarsak
     # icerik degismese de sitemap her gun degisir; zamanlanmis yayin is akisi da
     # her calistiginda bos commit atar.
-    hub_mod = max((p["date"] for p in live), default=TODAY)
+    hub_mod = max((p.get("updated", p["date"]) for p in live), default=TODAY)
     sm = open("sitemap.xml",encoding="utf-8").read()
     add = [f'  <url>\n    <loc>{BASE}/blog/</loc>\n    <lastmod>{hub_mod}</lastmod>\n'
            f'    <changefreq>weekly</changefreq>\n    <priority>0.6</priority>\n  </url>']
     for p in live:
         add.append(f'  <url>\n    <loc>{BASE}/blog/{p["slug"]}.html</loc>\n'
-                   f'    <lastmod>{p["date"]}</lastmod>\n'
+                   f'    <lastmod>{p.get("updated", p["date"])}</lastmod>\n'
                    f'    <changefreq>monthly</changefreq>\n    <priority>0.7</priority>\n  </url>')
     sm = sm.replace("</urlset>", "\n".join(add) + "\n</urlset>")
     open("sitemap.xml","w",encoding="utf-8").write(sm)

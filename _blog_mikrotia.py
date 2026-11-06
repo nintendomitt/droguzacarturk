@@ -457,7 +457,7 @@ BLOG_MIKROTIA = [
  "ogtitle": "Mikrotia neden olur?",
  "desc": "Mikrotia vakalarının çoğunda tek bir neden gösterilemez. Bilinen risk etkenleri, sendromlarla ilişkisi ve ailelerin sıkça sorduğu suçluluk sorusu.",
  "h1": "Mikrotia neden olur?",
- "lead": "Ailelerin ilk sorusu genellikle budur ve dürüst cevap şudur: <strong>vakaların büyük bölümünde tek bir neden gösterilemez.</strong> Mikrotia, gebeliğin erken haftalarında kulak kepçesini oluşturan yapıların gelişimindeki bir aksama sonucu ortaya çıkar. Bazı ilaçlar ve bazı sendromlarla ilişkisi bilinmektedir, ancak tipik bir vakada ailede benzer öykü ya da belirlenebilir bir neden yoktur.",
+ "lead": "Ailelerin ilk sorusu genellikle budur ve yanıt şudur: <strong>vakaların büyük bölümünde tek bir neden gösterilemez.</strong> Mikrotia, gebeliğin erken haftalarında kulak kepçesini oluşturan yapıların gelişimindeki bir aksama sonucu ortaya çıkar. Bazı ilaçlar ve bazı sendromlarla ilişkisi bilinmektedir, ancak tipik bir vakada ailede benzer öykü ya da belirlenebilir bir neden yoktur.",
  "watopic": "mikrotia nedenleri hakkında bilgi",
  "related": ["mikrotia"],
  "sections": [

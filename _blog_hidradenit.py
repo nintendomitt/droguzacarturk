@@ -72,7 +72,7 @@ BLOG_HIDRADENIT = [
   ("Hangi doktora gitmeliyim?",
    "Önce dermatoloji. Erken ve orta evrede ilaç tedavisi çoğu hastada yeterli olur. Deri altında kalıcı kanallar, sürekli akıntı ve sertleşmiş nedbe varsa plastik ve rekonstrüktif cerrahi devreye girer. En iyi sonuç iki branşın birlikte çalışmasıyla alınır."),
   ("Hidradenit geçer mi?",
-   "Kronik bir hastalıktır, yani tamamen ortadan kalkacağının garantisi verilemez. Ancak erken evrede ilaçla kontrol altına alınabilir; ileri evrede etkilenmiş bölgenin tamamen çıkarılmasıyla o bölgedeki hastalık durdurulur. \"Kesin şifa\" vaat eden yaklaşımlara temkinli yaklaşın."),
+   "Kronik bir hastalıktır, yani tamamen ortadan kalkacağının garantisi verilemez. Ancak erken evrede ilaçla kontrol altına alınabilir; ileri evrede etkilenmiş bölgenin tamamen çıkarılmasıyla o bölgedeki hastalık durdurulur."),
   ("Hidradenit kanser yapar mı?",
    "Hidradenitin kendisi kanser değildir. Çok uzun yıllar tedavi edilmeden süren, sürekli akıntılı ve nedbeli tablolarda nadiren deri kanseri gelişebildiği bildirilmiştir. Bu, hastalığı yıllarca kontrolsüz bırakmamak için bir nedendir — panik nedeni değil."),
   ("Sigarayı bırakmam gerçekten fark yaratır mı?",
@@ -477,7 +477,7 @@ BLOG_HIDRADENIT = [
            "<strong>Beklenebilir:</strong> hareket ve günlük yaşam kalitesinde belirgin düzelme",
            "<strong>Beklenmemeli:</strong> izsiz bir sonuç — çıkarılan alan geniş olduğu için iz belirgindir",
            "<strong>Beklenmemeli:</strong> tüm vücutta hastalığın sona ermesi — başka bölgede yeni odak çıkabilir"]),
-   ("note", "Hidradenitte hiçbir cerrahi yöntem yüzde yüz kalıcı sonuç garantisi vermez. Size garanti veren bir yaklaşımla karşılaşırsanız, yaklaşımın kendisinden şüphelenin.")]}],
+   ("note", "Hidradenitte hiçbir cerrahi yöntem yüzde yüz kalıcı sonuç garantisi vermez; tedavi planı hastalığın evresine ve tutulan bölgelere göre kişiye özel belirlenir.")]}],
 
  "faqs": [
   ("Hidradenit ameliyatı genel anestezi ile mi yapılır?",
@@ -565,7 +565,7 @@ BLOG_HIDRADENIT = [
  "ogtitle": "Hidradenit ameliyattan sonra tekrarlar mı?",
  "desc": "Geniş eksizyon yapılan bölgede hidradenit (koltuk altı çıbanı) nüks oranı düşüktür; ancak başka bölgede yeni odak çıkabilir. Nüksü belirleyen etkenler.",
  "h1": "Hidradenit (koltuk altı çıbanı) tekrarlar mı?",
- "lead": "Dürüst cevap: <strong>tekrarlama mümkündür.</strong> Ancak burada iki farklı şeyi ayırmak gerekir. Bütünüyle çıkarılmış bir bölgede hastalığın <strong>aynı yerde</strong> tekrarlaması belirgin biçimde nadirdir. Buna karşılık hidradenitis suppurativa sistemik bir yatkınlıkla ilişkili olduğu için <strong>başka bir bölgede</strong> yeni bir odak başlayabilir. \"Nüks etti\" denen durumların çoğu aslında ikincisidir.",
+ "lead": "<strong>Tekrarlama mümkündür.</strong> Ancak burada iki farklı şeyi ayırmak gerekir. Bütünüyle çıkarılmış bir bölgede hastalığın <strong>aynı yerde</strong> tekrarlaması belirgin biçimde nadirdir. Buna karşılık hidradenitis suppurativa sistemik bir yatkınlıkla ilişkili olduğu için <strong>başka bir bölgede</strong> yeni bir odak başlayabilir. \"Nüks etti\" denen durumların çoğu aslında ikincisidir.",
  "watopic": "hidradenit nüks riski",
  "related": ["hidradenit"],
  "sections": [
@@ -598,13 +598,13 @@ BLOG_HIDRADENIT = [
    ("note", "Yeni bir bölgede ilk şişlik çıktığında beklemek, o bölgenin de yıllar içinde ileri evreye ilerlemesine izin vermek demektir. Erken müdahale, ikinci bir ameliyatı gereksiz kılabilir.")]},
 
   {"id": "beklenti", "tag": "Beklenti", "h2": "Gerçekçi beklenti nedir?", "body": [
-   "Hidradenitte hiçbir yöntem <strong>ömür boyu hastalıksızlık</strong> garantisi vermez. Verilebilecek en dürüst çerçeve şudur:",
+   "Hidradenitte hiçbir yöntem <strong>ömür boyu hastalıksızlık</strong> garantisi vermez. Gerçekçi çerçeve şudur:",
    ("ul", ["Bütünüyle çıkarılan bölgede tekrarlayan apse döngüsü durur",
            "Sürekli akıntı ve o bölgeye bağlı ağrı sona erer",
            "Hareket ve günlük yaşam kalitesi belirgin şekilde düzelir",
            "Başka bir bölgede yeni odak çıkma olasılığı devam eder",
            "Dermatoloji takibi ve gerektiğinde ilaç tedavisi sürer"]),
-   ("note", "Size \"kesin şifa\" ya da \"bir daha asla çıkmaz\" diyen bir yaklaşımla karşılaşırsanız, o yaklaşımın kendisini sorgulayın. Hidradenitte dürüst beklenti yönetimi, tedavinin bir parçasıdır.")]}],
+   ("note", "Hidradenitte gerçekçi beklenti, tedavinin bir parçasıdır. Ameliyat öncesinde hangi bölgenin hangi yöntemle tedavi edileceği ve neler beklenebileceği ayrıntılı olarak konuşulur.")]}],
 
  "faqs": [
   ("Ameliyattan sonra aynı yerde tekrar çıkma ihtimali nedir?",

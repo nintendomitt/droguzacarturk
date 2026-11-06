@@ -63,6 +63,13 @@ jobs:
           err = []
           for f in glob.glob("blog/*.html"):
               s = open(f, encoding="utf-8").read()
+              # Birlestirilen ikiz yazilarin eski adresleri yonlendirme sayfasidir
+              # (bkz. _blog_birlesik.py): yalnizca hedefin var oldugu kontrol edilir.
+              if 'http-equiv="refresh"' in s:
+                  m = re.search(r'url=([^"]+)"', s)
+                  if not m or not os.path.exists(os.path.join("blog", m.group(1))):
+                      err.append(f + ": yonlendirme hedefi yok")
+                  continue
               for m in re.findall(r'<script type="application/ld\+json">(.*?)</script>', s, re.S):
                   try: json.loads(m)
                   except Exception: err.append(f + ": JSON-LD bozuk")

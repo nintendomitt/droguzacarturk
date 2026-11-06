@@ -201,6 +201,30 @@ def body_html(p):
     return "\n".join(out)
 
 
+_YAZI_CACHE = None
+
+
+def _konu_yazilari(key, n=8):
+    """Bu hizmet sayfasina bagli, yayinda olan blog yazilari (en fazla n)."""
+    global _YAZI_CACHE
+    if _YAZI_CACHE is None:
+        import datetime
+        try:
+            from _blog import BLOG
+        except Exception:
+            BLOG = []
+        bugun = datetime.date.today().isoformat()
+        _YAZI_CACHE = [y for y in BLOG if y["date"] <= bugun]
+    ilk = [y for y in _YAZI_CACHE if y.get("related", [None])[0] == key]
+    diger = [y for y in _YAZI_CACHE if key in y.get("related", [])[1:]]
+    # Eskiden yeniye: en eski yazilar (Agustos-Eylul) dizine en zor girenler;
+    # en guclu sayfalardan baglanti once onlara gitsin. Yeni yazilar zaten
+    # kardes yazilarin "Ilgili yazilar" bloklarindan baglanti aliyor.
+    ilk.sort(key=lambda y: (y["date"], y["slug"]))
+    diger.sort(key=lambda y: (y["date"], y["slug"]))
+    return (ilk + diger)[:n]
+
+
 def render(p, lg, index, avail):
     u, url = UI[lg], url_for(p, lg)
     A = "" if lg == "tr" else "../"
@@ -336,6 +360,19 @@ def render(p, lg, index, avail):
                f'<span class="tag">{u["reltag"]}</span><h2>{u["relh"]}</h2>'
                f'<div class="rel">{cards}</div></div></div></section>')
 
+    # Bu konudaki blog yazilari (yalniz TR). Hizmet sayfalari yazilara hic link
+    # vermiyordu; yazilarin dizine girmesi icin en guclu sayfalardan baglanti gerekir.
+    yazilar = ""
+    if lg == "tr":
+        _ys = _konu_yazilari(p["key"])
+        if _ys:
+            _cards = "".join(f'<a href="blog/{y["slug"]}.html"><b>{y["h1"]}</b><span>{y["cat"]}</span></a>'
+                             for y in _ys)
+            yazilar = (f'<section><div class="wrap"><div class="narrow prose">'
+                       f'<span class="tag">Yazılar</span><h2>Bu konudaki yazılar</h2>'
+                       f'<div class="rel">{_cards}</div>'
+                       f'<p style="margin-top:14px"><a href="blog/">Tüm yazılar →</a></p></div></div></section>')
+
     creds = "".join(f"<li>{c}</li>" for c in p.get("creds", []))
     surgeon = f'''<section id="cerrah"><div class="wrap"><div class="narrow">
 <span class="tag">{u["surgtag"]}</span>
@@ -444,6 +481,7 @@ else if(c!=='0'){{
 {sonuc_html}
 {videos}
 {faq}
+{yazilar}
 {src}
 {surgeon}
 {rel}

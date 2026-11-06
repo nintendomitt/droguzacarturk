@@ -190,7 +190,7 @@ BLOG = [
           "İleri evrede hangi yöntemlerin önerildiği açıkça anlatılıyor mu?",
           "Kaç aşamada planlanıyor?",
           "Gerçekçi beklenti konuşuluyor mu?"]),
-   ("note","Tam şifa vaadi uyarı işaretidir. Dürüst bir değerlendirme; hacim azalması, enfeksiyonların seyrelmesi ve hareketin geri kazanılması gibi ölçülebilir hedefler üzerinden konuşur.")]}],
+   ("note","Tedavi hedefleri ölçülebilir olmalıdır: hacim azalması, enfeksiyonların seyrelmesi ve hareketin geri kazanılması. Değerlendirme bu hedefler üzerinden yapılır.")]}],
  "faqs":[
   ("Fil hastalığına hangi bölüm bakar?","Cerrahi tedavi için Plastik ve Rekonstrüktif Cerrahi, konservatif tedavi için Fiziksel Tıp ve Rehabilitasyon. İkisi tamamlayıcıdır."),
   ("Önce hangisine gitmeliyim?","İleri evre bir tabloda plastik cerrahi değerlendirmesi öncelikli olmalıdır, çünkü cerrahi seçenekler burada belirlenir. Fizyoterapi paralel olarak yürür ve cerrahi sonrasında da sürer."),
@@ -1154,7 +1154,7 @@ BLOG = [
  "ogtitle":"Fil Hastalığına İyi Gelen Bitkiler Var mı? Kanıt Ne Diyor?",
  "desc":"Fil hastalığına ve lenfödeme iyi gelen bitkiler gerçekten işe yarar mı? At kestanesi, zerdeçal ve diğer yöntemlerde bilimsel kanıtın durumu.",
  "h1":"Fil hastalığına iyi gelen bitkiler var mı?",
- "lead":"Dürüst cevap: <strong>lenfödem hacmini kalıcı olarak azalttığı güvenilir şekilde gösterilmiş bir bitkisel tedavi bulunmuyor.</strong> Bazı bitkilerin damar geçirgenliği ve ödem üzerinde ölçülebilir etkileri var, ancak bu etkiler ileri evre lenfödemde tabloyu değiştirecek büyüklükte değil. Bu yazıyı yazma nedenim, bitkileri toptan reddetmek değil — hangisinin ne kadar işe yaradığını, hangisinin <strong>zararlı olabileceğini</strong> ayırmak.",
+ "lead":"Kısa cevap: <strong>lenfödem hacmini kalıcı olarak azalttığı güvenilir şekilde gösterilmiş bir bitkisel tedavi bulunmuyor.</strong> Bazı bitkilerin damar geçirgenliği ve ödem üzerinde ölçülebilir etkileri var, ancak bu etkiler ileri evre lenfödemde tabloyu değiştirecek büyüklükte değil. Bu yazıyı yazma nedenim, bitkileri toptan reddetmek değil — hangisinin ne kadar işe yaradığını, hangisinin <strong>zararlı olabileceğini</strong> ayırmak.",
  "watopic":"lenfödemde destekleyici yöntemler ve tedavi planı",
  "related":["lenfodem","lipodem-diyeti","lenfodem-belirtileri"],
  "sections":[
@@ -2120,7 +2120,7 @@ BLOG = [
    "Uzuvdaki sıvıyı gövdeye doğru itiyorsanız, gövdedeki yolun açık olması gerekir. Bu nedenle seans öncesi boyun ve gövde bölgesine yapılan kısa manuel drenaj, cihazın etkisini belirgin şekilde artırır. Yalnızca uzva odaklanan bir kullanım, tıkalı bir lavaboya daha fazla su dökmeye benzer.",
    ("note","Kasık veya koltuk altında yeni ortaya çıkan şişlik, dolgunluk veya ağrı, basıncın yüksek olduğunun ya da gövde hazırlığının atlandığının işaretidir. Bu durumda kullanımı durdurup ayarları gözden geçirmek gerekir.")]},
   {"id":"beklenti","tag":"Beklenti","h2":"Gerçekçi fayda beklentisi ne olmalı?","body":[
-   "Dürüst olmak gerekirse: cihaz, hastaların bir kısmında ağırlık ve gerginlik hissini azaltır, uzuv çevresinde ölçülebilir ama mütevazı bir düşüş sağlar. Tek başına kalıcı çözüm sağladığı gösterilmemiştir.",
+   "Gerçekçi beklenti şudur: cihaz, hastaların bir kısmında ağırlık ve gerginlik hissini azaltır, uzuv çevresinde ölçülebilir ama mütevazı bir düşüş sağlar. Tek başına kalıcı çözüm sağladığı gösterilmemiştir.",
    ("steps",[
     ("İLK 2 HAFTA","Ağırlık hissinde azalma, uzuvda yumuşama. Ölçülebilir hacim değişimi henüz küçüktür."),
     ("1–3 AY","Düzenli kullanım ve kompresyonla birlikte çevre ölçümlerinde belirgin düşüş görülebilir."),
@@ -2513,7 +2513,7 @@ BLOG = [
     ("3–6 AY","Çevre ölçümlerindeki değişim netleşir. Kompresyon ihtiyacı azalabilir ancak genellikle tamamen kalkmaz."),
     ("6–12 AY","Sonuç oturur. Bu dönemde ICG tekrarlanarak akış karşılaştırılabilir.")]),
    ("h3","Kompresyon bırakılabilir mi?"),
-   "Hastaların en çok umut ettiği soru bu. Dürüst cevap: bir kısım hastada kompresyon süresi ve sınıfı azalır, bazı hastalarda kullanım gün içine sınırlanabilir. Ancak <strong>tamamen bırakılması istisnadır</strong> ve baştan hedef olarak konmamalıdır. Kompresyonu bırakma kararı ölçümlerle verilir, hisle değil.",
+   "Hastaların en çok umut ettiği soru bu. Bir kısım hastada kompresyon süresi ve sınıfı azalır, bazı hastalarda kullanım gün içine sınırlanabilir. Ancak <strong>tamamen bırakılması istisnadır</strong> ve baştan hedef olarak konmamalıdır. Kompresyonu bırakma kararı ölçümlerle verilir, hisle değil.",
    ("note","Ameliyat sonrası kompresyonu kendi kararıyla bırakan hastalarda hacmin geri geldiğini çok gördüm. Kazanılan yeri korumak, kazanmaktan daha kolay ama daha çok disiplin ister.")]},
   {"id":"risk","tag":"Riskler","h2":"Riskler ve gerçekçi beklenti","body":[
    ("ul",["<strong>Bağlantının kapanması:</strong> zamanla tıkanabilir; bu, kazanımın azalması anlamına gelir",
@@ -2730,3 +2730,7 @@ from _blog_lipodem2 import BLOG_LIPODEM2
 from _blog_ekim2 import BLOG_EKIM2
 
 BLOG += BLOG_HIDRADENIT + BLOG_MIKROTIA + BLOG_LIPODEM2 + BLOG_EKIM2
+
+# Ikiz yazilarin birlestirilmesi ve sonradan guncellenen yazilar (bkz. _blog_birlesik.py)
+from _blog_birlesik import uygula as _birlestir, REDIRECTS
+BLOG = _birlestir(BLOG)

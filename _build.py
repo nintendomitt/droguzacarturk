@@ -16,6 +16,7 @@ Elle HTML duzenlemeyin; bu betigi calistirin.
 import json, os, html, importlib.util
 from _pages import PAGES, SITE, EXTRA_REFS
 from _ui import UI, LANGS, LANGNAME, RTL, LOCALE, DATE_TR
+from _sonuc_i18n import yerel as sonuc_yerel, UI as SONUC_UI
 from _videos import PAGE_VIDEOS, VIDEOS, REELS, CHANNEL, INSTAGRAM, card as video_card, video_ld
 
 
@@ -154,14 +155,15 @@ def jsonld(p, lg, url):
         graph.append(video_ld(_v))
     # Öncesi-sonrası görselleri: Google Görseller ve AI motorları için ImageObject
     _so = p.get("sonuc")
-    if _so and lg == "tr" and _so.get("yayinda"):
+    _so = sonuc_yerel(_so, p["key"], lg) if _so else None
+    if _so and _so.get("yayinda"):
         for _k in ("oncesi", "sonrasi"):
             _d = _so[_k]
             graph.append({"@type": "ImageObject", "@id": url + "#gorsel-" + _k,
                 "contentUrl": BASE + "/" + _d["src"] + ".jpg", "url": BASE + "/" + _d["src"] + ".jpg",
                 "name": _so["baslik"] + " — " + _d["etiket"], "caption": _d.get("alt") or _d["etiket"],
                 "description": _so["aciklama"], "width": _d["w"], "height": _d["h"],
-                "encodingFormat": "image/jpeg", "inLanguage": "tr", "dateCreated": _d["iso"],
+                "encodingFormat": "image/jpeg", "inLanguage": lg, "dateCreated": _d["iso"],
                 "creator": {"@id": BASE + "/#physician"}, "creditText": "Doç. Dr. Tahsin Oğuz Acartürk",
                 "copyrightNotice": "© Doç. Dr. Tahsin Oğuz Acartürk",
                 "about": {"@type": "MedicalCondition", "name": _so.get("konu", "Hidradenitis suppurativa (koltuk altı hidradeniti)")},
@@ -279,7 +281,11 @@ def render(p, lg, index, avail):
     # Ameliyat öncesi-sonrası (yalnız TR; Yönetmelik m.7 şartları veride kontrol edilir)
     sonuc_html = ""
     _so = p.get("sonuc")
-    if _so and lg == "tr" and _so.get("yayinda"):
+    _so = sonuc_yerel(_so, p["key"], lg) if _so else None
+    _su = SONUC_UI.get(lg, {"eyebrow": "Tedavi sonucu", "cekim": "Çekim", "islem": "İşlem tarihi",
+        "warn": "Her cerrahi veya girişimsel işlemde sonuçlar kişiden kişiye değişiklik gösterebilir. İşlem öncesinde hekiminizden detaylı görüş almanız önerilir.",
+        "legal": "Görseller Doç. Dr. Tahsin Oğuz Acartürk'ün gerçek hastasına aittir ve hastanın Görsel İçerik Kaydetme ve İşleme Onam Formu ile alınan yazılı açık rızasıyla, bilgilendirme amacıyla paylaşılmıştır. Fotoğraflarda rötuş, filtre veya düzenleme yapılmamıştır; yalnızca işlem bölgesi dışındaki alanlar kırpılmıştır."})
+    if _so and _so.get("yayinda"):
         _eksik = [k + ".tarih" for k in ("oncesi", "sonrasi") if not _so[k].get("tarih")]
         if _eksik:
             raise SystemExit(f"[{p['key']}] öncesi-sonrası yayında ama zorunlu tarih eksik: {_eksik}")
@@ -288,17 +294,13 @@ def render(p, lg, index, avail):
                     f'<source srcset="{A}{d["src"]}.webp" type="image/webp">'
                     f'<img src="{A}{d["src"]}.jpg" width="{d["w"]}" height="{d["h"]}" loading="lazy" '
                     f'alt="{d.get("alt") or d["etiket"]}" decoding="async"></picture></div>'
-                    f'<figcaption><b>{d["etiket"]}</b><span>Çekim: {d["tarih"]}</span></figcaption></figure>')
+                    f'<figcaption><b>{d["etiket"]}</b><span>{_su["cekim"]}: {d["tarih"]}</span></figcaption></figure>')
         sonuc_html = (f'<section class="ba-sec{" ba-uzun" if _so.get("oran") == "uzun" else ""}" id="sonuc"><div class="wrap">'
-            f'<div class="vd-head"><p class="eyebrow">Tedavi sonucu</p><h2>{_so["baslik"]}</h2>'
+            f'<div class="vd-head"><p class="eyebrow">{_su["eyebrow"]}</p><h2>{_so["baslik"]}</h2>'
             f'<p class="lead">{_so["aciklama"]}</p></div>'
             f'<div class="ba-grid">{_fig(_so["oncesi"], "pre")}{_fig(_so["sonrasi"], "post")}</div>'
-            f'<div class="ba-legal"><p class="ba-warn">Her cerrahi veya girişimsel işlemde sonuçlar kişiden kişiye '
-            f'değişiklik gösterebilir. İşlem öncesinde hekiminizden detaylı görüş almanız önerilir.</p>'
-            f'<p>{("İşlem tarihi: " + _so["islem_tarihi"] + ". ") if _so.get("islem_tarihi") else ""}Görseller Doç. Dr. Tahsin Oğuz Acartürk\'ün gerçek hastasına aittir '
-            f've hastanın Görsel İçerik Kaydetme ve İşleme Onam Formu ile alınan yazılı açık rızasıyla, bilgilendirme '
-            f'amacıyla paylaşılmıştır. Fotoğraflarda rötuş, filtre veya düzenleme yapılmamıştır; yalnızca işlem bölgesi '
-            f'dışındaki alanlar kırpılmıştır.</p></div></div></section>'
+            f'<div class="ba-legal"><p class="ba-warn">{_su["warn"]}</p>'
+            f'<p>{(_su["islem"] + ": " + _so["islem_tarihi"] + ". ") if _so.get("islem_tarihi") else ""}{_su["legal"]}</p></div></div></section>'
             # Kaydirinca yumusak belirme: JS yoksa ya da hareket azaltma aciksa gorseller dogrudan gorunur.
             "<script>(function(){var s=document.getElementById('sonuc');if(!s||!('IntersectionObserver' in window)"
             "||matchMedia('(prefers-reduced-motion: reduce)').matches)return;s.classList.add('ba-anim');"
@@ -609,7 +611,8 @@ def main():
             for l2 in avail:
                 x.append(f'    <xhtml:link rel="alternate" hreflang="{l2}" href="{url_for(p, l2)}"/>')
             _so = p.get("sonuc")
-            if _so and lg == "tr" and _so.get("yayinda"):
+            _so = sonuc_yerel(_so, p["key"], lg) if _so else None
+            if _so and _so.get("yayinda"):
                 for _k in ("oncesi", "sonrasi"):
                     x.append(f'    <image:image><image:loc>{BASE}/{_so[_k]["src"]}.jpg</image:loc></image:image>')
             x.append("  </url>")

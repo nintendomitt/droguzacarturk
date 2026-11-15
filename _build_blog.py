@@ -145,7 +145,6 @@ try{localStorage.setItem('lang',b.dataset.lang)}catch(e){}
 });
 });
 </script>
-<script src="/assets/etkinlik.js" defer></script>
 </body></html>""" % WA
 
 def cta_block(post):

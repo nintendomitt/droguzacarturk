@@ -388,6 +388,8 @@ def render(p, lg, index, avail):
 <a class="btn btn-o" href="{home}#hakkinda">{u["surgcv"]}</a>
 </div></div></div></div></section>'''
 
+    # Etkinlik pop-up: yalnizca Turkce sayfalar (tarih gecince betik kendiliginden susar)
+    etk = '\n<script src="/assets/etkinlik.js" defer></script>' if lg == "tr" else ""
     return f"""<!DOCTYPE html>
 <html lang="{lg}"{rtl}>
 <head>
@@ -522,7 +524,7 @@ b.addEventListener('click',function(){{
 try{{localStorage.setItem('lang',b.dataset.lang)}}catch(e){{}}
 }});
 }});
-</script>
+</script>{etk}
 </body>
 </html>
 """

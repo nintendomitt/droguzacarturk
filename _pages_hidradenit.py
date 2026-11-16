@@ -33,7 +33,7 @@ HIDRADENIT = [{
                        "alt": "Koltuk altı hidradenit tedavisi sonrası: hastalıklı bölgenin çıkarılıp onarıldığı, iyileşmiş koltuk altı"}},
  "authority": "Hidradenitis süpürativanın ileri evresinde tek kalıcı çözüm geniş eksizyon ve ardından yapılan rekonstrüksiyondur. Bu, tekrarlayan apse drenajından tamamen farklı bir cerrahidir: hastalıklı ter bezi alanının bütünüyle çıkarılması ve oluşan geniş defektin flep ya da greftle kapatılması gerekir. Doç. Dr. Acartürk'ün serbest doku aktarımı ve flep cerrahisindeki pratiği, koltuk altı ve kasık gibi hareketli bölgelerde kontraktür bırakmayan kapama planlaması için belirleyicidir.",
  "creds": ["University of Pittsburgh'da 600+ mikrocerrahi ve flep vakası",
-           "Yanık ve travma sonrası skar-kontraktür rekonstrüksiyonu deneyimi",
+           "Yanık sonrası skar-kontraktür rekonstrüksiyonu deneyimi",
            "Ağız, Yüz ve Çene Cerrahisi üst uzmanlığı"],
  "slug": "hidradenit-onarimi.html", "prio": "0.75",
  "crumb": "Hidradenitis Süpürativa Onarımı",

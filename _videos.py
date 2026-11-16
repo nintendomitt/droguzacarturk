@@ -77,6 +77,8 @@ VIDEOS = {
 # hesabin kendi gorselleri). Tarih: kisa koddan (medya kimligi) hesaplandi.
 # kod: (baslik, uploadDate, sure_sn, aciklama)
 REELS = {
+ "DfNHw44to1G": ("Lenfödemde liposuction neyi amaçlar?", "2026-11-01", 89, "Lenfödemde sertleşmiş (fibrotik) dokunun lenf damarlarını koruyan kanüllerle uzaklaştırılması ve amacı."),
+ "DfJ0CXRt5Aq": ("Her lenfödeme aynı ameliyat yapılmaz", "2026-10-31", 80, "Evreye ve doku durumuna göre LVA, lenf nodu nakli veya lenf koruyucu liposuction seçimi."),
  "DeMtPTWtoQS": ("Mikrotia: ideal ameliyat yaşı", "2026-10-07", 60, "Mikrotia kulak onarımında ameliyat için uygun yaş ve zamanlama."),
  "DeKd2qvtVMn": ("Her lenfödemde LVA yapılabilir mi?", "2026-10-06", 74, "LVA'nın hangi hastalarda uygun olduğu; ileri evrede eksizyonel cerrahinin yeri."),
  "DeHLR8INVaV": ("Mikrotia: en erken ameliyat yaşı", "2026-10-05", 56, "Doğuştan kulak yokluğunda zamanlama ve hastanın kendi kıkırdağıyla onarım planı."),
@@ -123,14 +125,14 @@ REELS = {
 
 # Hizmet sayfasi anahtari -> videolar (sirasiyla gosterilir; YouTube id ya da reels kodu)
 PAGE_VIDEOS = {
- "lenfodem": ["FqiyGWjJ6pQ", "DdWr1z1N136", "vRznz6VO0hw", "DeKd2qvtVMn", "7kAkq6cXGeU",
+ "lenfodem": ["DfNHw44to1G", "DfJ0CXRt5Aq", "FqiyGWjJ6pQ", "DdWr1z1N136", "vRznz6VO0hw", "DeKd2qvtVMn", "7kAkq6cXGeU",
               "DdLvpwmtQc3", "b9zZBTMD2eM", "DNJTfnFIuW2", "frMamTWmPMQ", "CGkh4-WJtHH",
               "DQHjByeiEbu", "CVWyERjh7-A"],
  "kolda-lenfodem": ["DddmImHtoEN", "7kAkq6cXGeU", "DeKd2qvtVMn"],
- "bacakta-lenfodem": ["b9zZBTMD2eM", "awjG1ww4CZ8", "vRznz6VO0hw", "DdWr1z1N136"],
+ "bacakta-lenfodem": ["DfJ0CXRt5Aq", "DfNHw44to1G", "b9zZBTMD2eM", "awjG1ww4CZ8", "vRznz6VO0hw", "DdWr1z1N136"],
  "lenfodem-belirtileri": ["FqiyGWjJ6pQ", "DddmImHtoEN"],
- "lenfodem-evreleri": ["DdLvpwmtQc3", "vRznz6VO0hw", "DeKd2qvtVMn"],
- "lenfodem-hangi-doktor": ["DdWr1z1N136", "DdLvpwmtQc3"],
+ "lenfodem-evreleri": ["DfJ0CXRt5Aq", "DdLvpwmtQc3", "vRznz6VO0hw", "DeKd2qvtVMn"],
+ "lenfodem-hangi-doktor": ["DfJ0CXRt5Aq", "DdWr1z1N136", "DdLvpwmtQc3"],
  "lenfodem-neden-olur": ["FqiyGWjJ6pQ", "b9zZBTMD2eM", "DddmImHtoEN"],
  "lipodem": ["DdOcNWuNBkA"],
  "lipodem-nedir": ["DdOcNWuNBkA"],
@@ -154,11 +156,28 @@ PAGE_VIDEOS = {
 }
 
 # Anasayfa kayan seridi (en altta): uzun YouTube videolari + reels karisik.
-HOME_VIDEOS = ["FqiyGWjJ6pQ", "DddmImHtoEN", "7kAkq6cXGeU", "DdOcNWuNBkA", "vRznz6VO0hw",
+HOME_VIDEOS = ["DfNHw44to1G", "DfJ0CXRt5Aq", "FqiyGWjJ6pQ", "DddmImHtoEN", "7kAkq6cXGeU", "DdOcNWuNBkA", "vRznz6VO0hw",
                "DdRDHIYtu54", "DeMtPTWtoQS", "25Ur5fsyPZg", "DdWr1z1N136", "6HqWBc4906Y",
                "DeKd2qvtVMn", "CfeoBVfJEyq", "b9zZBTMD2eM", "DdLvpwmtQc3", "B3Ow5kqnYFb",
                "frMamTWmPMQ", "DeHLR8INVaV", "B4ia6drp1Ko", "rhQm0QfI4x4", "CMFzWugJjEt",
                "Cc-R7uCoVrr", "CFJ3kI0JjBm"]
+
+
+
+def _tarih(v):
+    """Yuklenme tarihi (REELS veya VIDEOS); bilinmiyorsa en eskiye at."""
+    if v in REELS:
+        return REELS[v][1]
+    if v in VIDEOS:
+        return VIDEOS[v][1]
+    return "0000"
+
+
+# Her konuda en yeni video en once gelsin (Kasim 2026 istegi). Listelere
+# hangi sirayla yazildigi onemli degil; tarih sirasi burada kurulur.
+for _k in PAGE_VIDEOS:
+    PAGE_VIDEOS[_k] = sorted(dict.fromkeys(PAGE_VIDEOS[_k]), key=_tarih, reverse=True)
+HOME_VIDEOS = sorted(dict.fromkeys(HOME_VIDEOS), key=_tarih, reverse=True)
 
 INSTAGRAM = "https://www.instagram.com/dr.oguzacarturk/"
 CHANNEL = "https://www.youtube.com/@dr.tahsinoguzacarturk"

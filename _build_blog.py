@@ -13,6 +13,7 @@ from urllib.parse import quote
 from _pages import PAGES, SITE
 from _build import body_html, wa_link, NAV_LENFODEM, NAV_ONARIM, NAV_ESTETIK
 from _ui import UI
+from _baslik import bb, bb_html
 
 BASE = SITE["base"]
 WA = "905449714801"
@@ -46,7 +47,7 @@ def head(title, desc, url, ogtitle, extra=""):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/page.css">
+<link rel="stylesheet" href="../assets/page.css?v=20261129">
 {extra}
 {ga_snippet()}
 </head>
@@ -260,7 +261,7 @@ def related_posts_block(post, harita, by):
     sl = harita.get(post["slug"], [])
     if not sl:
         return ""
-    cards = "".join(f'<a href="{s}.html"><b>{by[s]["h1"]}</b><span>{by[s]["cat"]}</span></a>'
+    cards = "".join(f'<a href="{s}.html"><b>{bb(by[s]["h1"])}</b><span>{by[s]["cat"]}</span></a>'
                     for s in sl if s in by)
     return (f'<section class="alt"><div class="wrap"><div class="narrow prose">'
             f'<span class="tag">İlgili yazılar</span><h2>Bunlar da ilginizi çekebilir</h2>'
@@ -333,7 +334,7 @@ def render_post(post, index, harita=None, by=None):
              f'''<section class="hero"><div class="wrap"><div class="narrow">
 <nav class="crumbs"><a href="../">Anasayfa</a> › <a href="./">Yazılar</a> › {post["cat"]}</nav>
 <span class="tag">{post["cat"]}</span>
-<h1>{post["h1"]}</h1>
+<h1>{bb(post["h1"])}</h1>
 <p class="lead">{post["lead"]}</p>
 {pillar_line(post, index)}
 </div></div></section>''',
@@ -351,7 +352,7 @@ def render_hub(posts):
     url = f"{BASE}/blog/"
     cards = ""
     for p in posts:
-        cards += (f'<a href="{p["slug"]}.html"><b>{p["h1"]}</b>'
+        cards += (f'<a href="{p["slug"]}.html"><b>{bb(p["h1"])}</b>'
                   f'<span>{p["cat"]} · {tr_date(p["date"])}</span></a>')
     ld = {"@context":"https://schema.org","@type":"CollectionPage","url":url,
           "name":"Yazılar — Doç. Dr. Tahsin Oğuz Acartürk","inLanguage":"tr-TR",
@@ -385,7 +386,7 @@ def main():
     harita = ilgili_harita(live)
     by = {p["slug"]: p for p in live}
     for p in live:
-        open(f"blog/{p['slug']}.html","w",encoding="utf-8").write(render_post(p, index, harita, by).replace('href="../index.html', 'href="../'))
+        open(f"blog/{p['slug']}.html","w",encoding="utf-8").write(bb_html(render_post(p, index, harita, by)).replace('href="../index.html', 'href="../'))
 
     # Birlestirilen ikiz yazilarin eski adresleri hedefe yonlenir (bkz. _blog_birlesik.py).
     # GitHub Pages sunucu tarafi 301 vermedigi icin: aninda yenileme + canonical.
@@ -398,7 +399,7 @@ def main():
             f'<meta http-equiv="refresh" content="0; url={yeni}.html"></head>'
             f'<body><p>Bu yazı güncellenerek <a href="{yeni}.html">yeni sayfasına</a> taşındı.</p>'
             f'<script>location.replace("{yeni}.html")</script></body></html>')
-    open("blog/index.html","w",encoding="utf-8").write(render_hub(live).replace('href="../index.html', 'href="../'))
+    open("blog/index.html","w",encoding="utf-8").write(bb_html(render_hub(live)).replace('href="../index.html', 'href="../'))
 
     # sitemap'e ekle
     # Hub'in lastmod'u BUGUN degil, en yeni yazinin tarihi olmali. Bugunu yazarsak

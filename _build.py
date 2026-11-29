@@ -18,6 +18,7 @@ from _pages import PAGES, SITE, EXTRA_REFS
 from _ui import UI, LANGS, LANGNAME, RTL, LOCALE, DATE_TR
 from _sonuc_i18n import yerel as sonuc_yerel, UI as SONUC_UI
 import _tanitim
+from _baslik import bb, bb_html
 from _videos import PAGE_VIDEOS, VIDEOS, REELS, CHANNEL, INSTAGRAM, card as video_card, video_ld
 
 
@@ -126,7 +127,7 @@ def wa_link(topic, lg):
 def jsonld(p, lg, url):
     u = UI[lg]
     graph = [{
-        "@type": "MedicalWebPage", "@id": url + "#page", "url": url, "name": p["h1"],
+        "@type": "MedicalWebPage", "@id": url + "#page", "url": url, "name": bb(p["h1"], lg),
         "inLanguage": lg, "datePublished": SITE["published"], "dateModified": page_modified(p, lg),
         "lastReviewed": page_modified(p, lg),
         "reviewedBy": {"@id": BASE + "/#physician"}, "author": {"@id": BASE + "/#physician"},
@@ -179,13 +180,16 @@ def jsonld(p, lg, url):
                       ensure_ascii=False, separators=(",", ":"))
 
 
+_LG = ["tr"]   # body_html dil bilgisini buradan alir (render ayarlar)
+
+
 def body_html(p):
     out = []
     for i, sec in enumerate(p["sections"]):
         alt = ' class="alt"' if i % 2 == 0 else ""
         sid = sec.get("id", f"b{i+1}")
         out.append(f'<section id="{sid}"{alt}><div class="wrap"><div class="narrow prose">')
-        out.append(f'<span class="tag">{sec["tag"]}</span><h2>{sec["h2"]}</h2>')
+        out.append(f'<span class="tag">{sec["tag"]}</span><h2>{bb(sec["h2"], _LG[0])}</h2>')
         for blk in sec["body"]:
             if isinstance(blk, str):
                 out.append(f"<p>{blk}</p>")
@@ -232,6 +236,7 @@ def _konu_yazilari(key, n=8):
 
 
 def render(p, lg, index, avail):
+    _LG[0] = lg
     u, url = UI[lg], url_for(p, lg)
     A = "" if lg == "tr" else "../"
     # Anasayfa baglantisi da kendi dilinde kalmali. /en/index.html dili
@@ -280,7 +285,7 @@ def render(p, lg, index, avail):
     if p.get("keyfacts"):
         kf = '<div class="keyfacts">' + "".join(
             f'<div class="kf"><b>{a}</b><span>{b}</span></div>' for a, b in p["keyfacts"]) + "</div>"
-    toc = "".join(f'<li><a href="#{s.get("id", f"b{i+1}")}">{s["h2"]}</a></li>'
+    toc = "".join(f'<li><a href="#{s.get("id", f"b{i+1}")}">{bb(s["h2"], lg)}</a></li>'
                   for i, s in enumerate(p["sections"]))
     # Ameliyat öncesi-sonrası (yalnız TR; Yönetmelik m.7 şartları veride kontrol edilir)
     sonuc_html = ""
@@ -372,7 +377,7 @@ def render(p, lg, index, avail):
     if lg == "tr":
         _ys = _konu_yazilari(p["key"])
         if _ys:
-            _cards = "".join(f'<a href="blog/{y["slug"]}.html"><b>{y["h1"]}</b><span>{y["cat"]}</span></a>'
+            _cards = "".join(f'<a href="blog/{y["slug"]}.html"><b>{bb(y["h1"], "tr")}</b><span>{y["cat"]}</span></a>'
                              for y in _ys)
             yazilar = (f'<section><div class="wrap"><div class="narrow prose">'
                        f'<span class="tag">Yazılar</span><h2>Bu konudaki yazılar</h2>'
@@ -412,7 +417,7 @@ def render(p, lg, index, avail):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@300;400;500;600{arfont}&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{A}assets/page.css">
+<link rel="stylesheet" href="{A}assets/page.css?v=20261129">
 <script type="application/ld+json">{jsonld(p, lg, url)}</script>
 <style>#ckb{{position:fixed;left:0;right:0;bottom:0;z-index:9999;background:#0B1A38;color:#E6ECF6;padding:14px 18px;display:none;gap:14px;align-items:center;justify-content:center;flex-wrap:wrap;font-size:.86rem;line-height:1.5;box-shadow:0 -2px 18px rgba(0,0,0,.22)}}#ckb p{{margin:0;max-width:62ch}}#ckb .ckbtns{{display:flex;gap:9px;flex:none}}#ckb button{{font:inherit;font-weight:600;border-radius:999px;padding:8px 18px;cursor:pointer;border:1px solid transparent}}#ckOk{{background:#B8934A;color:#0B1A38}}#ckNo{{background:transparent;color:#E6ECF6;border-color:rgba(230,236,246,.4)}}@media(max-width:640px){{#ckb{{flex-direction:column;align-items:stretch;text-align:center;padding:15px}}#ckb .ckbtns{{justify-content:center}}}}</style>
 <div id="ckb" role="region" aria-label="cookie"><p id="ckt"></p><div class="ckbtns"><button id="ckOk"></button><button id="ckNo"></button></div></div>
@@ -473,7 +478,7 @@ else if(c!=='0'){{
 <main>
 <div class="hero2"><div class="wrap">
 <p class="eyebrow">{p['eyebrow']}</p>
-<h1>{p['h1']}</h1>
+<h1>{bb(p['h1'], lg)}</h1>
 {_tanitim.html(p['key'], lg, '/')}<p class="lead">{p['lead']}</p>
 <div class="hcta">
 <a class="btn btn-w btn-lg" href="{wa_link(p['watopic'], lg)}" target="_blank" rel="noopener">{u['wabtn']}</a>
@@ -587,7 +592,7 @@ def main():
             # /index.html, "/" ile ayni sayfa; GSC bunu "alternatif sayfa" sayiyordu.
             # Ic linkler kok adrese gitsin (sinyal tek URL'de toplansin).
             _h = _h.replace('href="index.html', 'href="./') if lg == "tr" else _h.replace('href="../index.html', 'href="../')
-            open(path, "w", encoding="utf-8").write(_h)
+            open(path, "w", encoding="utf-8").write(bb_html(_h, lg))
             total += 1
         if len(avail) > 1:
             print(f"  {p['slug']:42} {' '.join(avail)}")

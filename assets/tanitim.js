@@ -14,8 +14,13 @@
   var az = (navigator.connection && navigator.connection.saveData) ||
            (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
 
+  var SES = {tr: 'Sesi aç', en: 'Unmute', de: 'Ton an', ru: 'Включить звук', ar: 'تشغيل الصوت'};
+  function dil() { return (document.documentElement.lang || 'tr').slice(0, 2); }
+  /* Ana sayfa (data-base): dosya, sayfanin o anki diline gore secilir. */
   function src(v) {
-    return (window.innerWidth <= 900 ? v.dataset.srcSd : v.dataset.srcHd);
+    var b = v.parentNode.dataset.base, sd = window.innerWidth <= 900;
+    if (b) return b + '-' + dil() + (sd ? '-720.mp4' : '-1080.mp4');
+    return sd ? v.dataset.srcSd : v.dataset.srcHd;
   }
   function bagla(v) {
     if (v.dataset.bagli) return;
@@ -49,12 +54,19 @@
   }
   /* Ana sayfa tek dosyada 5 dil: o dilde video yoksa bolum gizlenir. */
   function dilKontrol() {
-    var lg = (document.documentElement.lang || 'tr').slice(0, 2);
+    var lg = dil();
     document.querySelectorAll('figure.tv[data-langs]').forEach(function (f) {
       var var_ = f.dataset.langs.split(',').indexOf(lg) > -1;
       f.parentNode.hidden = !var_;
-      var v = f.querySelector('video');
-      if (!var_ && v && !v.paused) v.pause();
+      var v = f.querySelector('video'), btn = f.querySelector('.tv-ses');
+      if (!v) return;
+      if (!var_) { if (!v.paused) v.pause(); return; }
+      if (btn) btn.textContent = SES[lg] || SES.tr;
+      if (f.dataset.base && f.dataset.dil !== lg) {
+        f.dataset.dil = lg;
+        v.poster = f.dataset.base + '-' + lg + '.webp';
+        if (v.dataset.bagli) { var oyn = !v.paused; v.src = src(v); if (oyn) v.play().catch(function () {}); }
+      }
     });
   }
   dilKontrol();

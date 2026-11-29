@@ -17,6 +17,7 @@ import json, os, html, importlib.util
 from _pages import PAGES, SITE, EXTRA_REFS
 from _ui import UI, LANGS, LANGNAME, RTL, LOCALE, DATE_TR
 from _sonuc_i18n import yerel as sonuc_yerel, UI as SONUC_UI
+import _tanitim
 from _videos import PAGE_VIDEOS, VIDEOS, REELS, CHANNEL, INSTAGRAM, card as video_card, video_ld
 
 
@@ -153,6 +154,9 @@ def jsonld(p, lg, url):
              "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in p["faqs"]]})
     for _v in PAGE_VIDEOS.get(p["key"], []):
         graph.append(video_ld(_v))
+    _tl = _tanitim.ld(p["key"], lg)
+    if _tl:
+        graph.append(_tl)
     # Öncesi-sonrası görselleri: Google Görseller ve AI motorları için ImageObject
     _so = p.get("sonuc")
     _so = sonuc_yerel(_so, p["key"], lg) if _so else None
@@ -470,7 +474,7 @@ else if(c!=='0'){{
 <div class="hero2"><div class="wrap">
 <p class="eyebrow">{p['eyebrow']}</p>
 <h1>{p['h1']}</h1>
-<p class="lead">{p['lead']}</p>
+{_tanitim.html(p['key'], lg, '/')}<p class="lead">{p['lead']}</p>
 <div class="hcta">
 <a class="btn btn-w btn-lg" href="{wa_link(p['watopic'], lg)}" target="_blank" rel="noopener">{u['wabtn']}</a>
 <a class="btn btn-o btn-lg" href="{home}#iletisim">{u['formbtn']}</a>
@@ -522,7 +526,7 @@ b.addEventListener('click',function(){{
 try{{localStorage.setItem('lang',b.dataset.lang)}}catch(e){{}}
 }});
 }});
-</script>
+</script>{'<script src="/assets/tanitim.js" defer></script>' if _tanitim.var_mi(p['key'], lg) else ''}
 </body>
 </html>
 """

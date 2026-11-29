@@ -27,10 +27,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Depoyu al
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Python kur
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v6
         with:
           python-version: "3.11"
 
@@ -74,7 +74,7 @@ jobs:
                   try: json.loads(m)
                   except Exception: err.append(f + ": JSON-LD bozuk")
               for h in re.findall(r'href="((?!https?:|mailto:|tel:|#)[^"#]+)"', s):
-                  if not os.path.exists(os.path.normpath(os.path.join("blog", h))):
+                  if not os.path.exists(os.path.normpath(os.path.join("blog", h.split("?")[0]))):
                       err.append(f + ": kirik link -> " + h)
               for k in ['whatsapp_click', 'id="ckb"', 'rel="canonical"',
                         'class="btn btn-p"', 'id="tgl"', 'class="langs"', '<small>']:

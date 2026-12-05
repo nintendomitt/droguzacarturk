@@ -477,8 +477,7 @@ else if(c!=='0'){{
 <div class="wrap"><nav class="crumb" aria-label="breadcrumb"><a href="{home}">{u['home']}</a> &rsaquo; <span>{p['crumb']}</span></nav></div>
 <main>
 <div class="hero2"><div class="wrap">
-<p class="eyebrow">{p['eyebrow']}</p>
-<h1>{bb(p['h1'], lg)}</h1>
+{('<p class="eyebrow">' + p['eyebrow'] + '</p>' + chr(10)) if p['eyebrow'] else ''}<h1>{bb(p['h1'], lg)}</h1>
 {_tanitim.html(p['key'], lg, '/')}<p class="lead">{p['lead']}</p>
 <div class="hcta">
 <a class="btn btn-w btn-lg" href="{wa_link(p['watopic'], lg)}" target="_blank" rel="noopener">{u['wabtn']}</a>

@@ -96,7 +96,7 @@ T = {
  "title":"Lipödem: Symptome, Stadien und operative Behandlung | Doz. Dr. T. Oğuz Acartürk",
  "ogtitle":"Lipödem: Symptome, Stadien und operative Behandlung",
  "desc":"Was ist ein Lipödem, wie unterscheidet es sich von Adipositas und Cellulite, welche Stadien gibt es? Lymphgefäßschonende WAL- und PAL-Liposuktion, Heilungsverlauf und häufige Fragen.",
- "eyebrow":"Mikrochirurgie-Programm",
+ "eyebrow":"",
  "h1":"Was ist ein Lipödem und wie wird es behandelt?",
  "lead":"Das Lipödem ist eine fast ausschließlich bei Frauen auftretende chronische Erkrankung mit symmetrischer Fettvermehrung an den Beinen und häufig auch an den Armen. Es widersteht Diät und Sport, verursacht Druckschmerz und verändert mit der Zeit das Gangbild. Es ist kein Gewichtsproblem, sondern eine Erkrankung, die erkannt werden muss.",
  "watopic":"Lipödembehandlung",

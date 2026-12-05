@@ -7,7 +7,7 @@ T = {
  "title":"Lipedema: Symptoms, Stages and Surgical Treatment | Assoc. Prof. Dr. T. Oguz Acarturk",
  "ogtitle":"Lipedema: Symptoms, Stages and Surgical Treatment",
  "desc":"What is lipedema, how does it differ from obesity and cellulite, what are its stages? Lymphatic-sparing WAL and PAL liposuction, recovery and frequently asked questions.",
- "eyebrow":"Microsurgery Programme",
+ "eyebrow":"",
  "h1":"What is lipedema and how is it treated?",
  "lead":"Lipedema is a chronic condition seen almost exclusively in women, marked by symmetrical fat accumulation in the legs and often the arms. It resists diet and exercise, causes pain on touch and over time alters the way you walk. It is not a weight problem; it is a disease that needs to be recognised.",
  "watopic":"lipedema treatment",

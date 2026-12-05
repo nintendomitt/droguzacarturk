@@ -13,7 +13,7 @@ MICRO = [
  "title":"Lipödem Ameliyatı İzmir: WAL ve PAL Liposuction | Doç. Dr. T. Oğuz Acartürk",
  "ogtitle":"İzmir'de lipödem ameliyatı: WAL ve PAL liposuction",
  "desc":"İzmir'de lipödem ameliyatı: lenfatik koruyucu WAL ve PAL liposuction, kimlere uygundur, kaç seans gerekir, iyileşme süreci. Doç. Dr. T. Oğuz Acartürk, Bayraklı.",
- "eyebrow":"Mikrocerrahi Programı",
+ "eyebrow":"",
  "h1":"İzmir'de lipödem ameliyatı ve cerrahi süreç",
  "lead":"Lipödem, neredeyse yalnızca kadınlarda görülen, bacaklarda ve sıklıkla kollarda simetrik yağ birikimiyle seyreden kronik bir hastalıktır. Diyet ve egzersize direnç gösterir, dokunmakla ağrı yapar ve zamanla yürüyüşü bozar. Kilo problemi değildir; tanınması gereken bir hastalıktır. Doç. Dr. Tahsin Oğuz Acartürk, İzmir Bayraklı'da lipödemin cerrahi tedavisini lenfatik yapıları koruyan liposuction teknikleriyle uygulamaktadır.",
  "watopic":"lipödem tedavisi",

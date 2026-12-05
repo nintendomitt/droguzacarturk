@@ -18,6 +18,7 @@ from _pages import PAGES, SITE, EXTRA_REFS
 from _ui import UI, LANGS, LANGNAME, RTL, LOCALE, DATE_TR
 from _sonuc_i18n import yerel as sonuc_yerel, UI as SONUC_UI
 import _tanitim
+import _kisa_cevap
 from _baslik import bb, bb_html
 from _videos import PAGE_VIDEOS, VIDEOS, REELS, CHANNEL, INSTAGRAM, card as video_card, video_ld
 
@@ -124,6 +125,23 @@ def wa_link(topic, lg):
     return f"{WA}?text={quote(UI[lg]['wamsg'].format(t=topic))}"
 
 
+# Hekim kimligi: AI sistemleri dizin profilleriyle siteyi ayni kisi olarak eslesin
+PHYSICIAN_SAMEAS = [
+    "https://www.instagram.com/dr.oguzacarturk",
+    "https://www.linkedin.com/in/tahsin-oğuz-acartürk-md-8401a857",
+    "https://www.youtube.com/@dr.tahsinoguzacarturk",
+    "http://www.plasticsurgery.pitt.edu/person/t-oguz-acarturk",
+    "https://www.doktortakvimi.com/profil/tahsin-oguz-acarturk",
+    "https://www.doktorsitesi.com/doc-dr-tahsin-oguz-acarturk/plastik-rekonstruktif-ve-estetik-cerrahi/izmir",
+]
+PHYSICIAN_KNOWS = [
+    "Lenfödem cerrahisi", "Lenfatikovenöz anastomoz (LVA)", "Lenf nodu nakli",
+    "Lipödem cerrahisi", "Mikrocerrahi", "Serbest flep cerrahisi", "Mikrotia onarımı",
+    "Hidradenitis suppurativa cerrahisi", "Yanık onarımı", "Alt ekstremite rekonstrüksiyonu",
+    "Nörofibromatozis cerrahisi", "Baş ve boyun rekonstrüksiyonu", "Meme rekonstrüksiyonu",
+]
+
+
 def jsonld(p, lg, url):
     u = UI[lg]
     graph = [{
@@ -137,7 +155,8 @@ def jsonld(p, lg, url):
     }, {
         "@type": "Physician", "@id": BASE + "/#physician",
         "name": "Doç. Dr. Tahsin Oğuz Acartürk", "url": BASE + "/",
-        "medicalSpecialty": "PlasticSurgery",
+        "medicalSpecialty": "PlasticSurgery", "telephone": "+90-544-971-4801",
+        "sameAs": PHYSICIAN_SAMEAS, "knowsAbout": PHYSICIAN_KNOWS,
         "address": {"@type": "PostalAddress",
                     "streetAddress": "Bayraklı Tower, Mansuroğlu Mah. Ankara Cad. No:81 İç Kapı No:23",
                     "addressLocality": "Bayraklı", "addressRegion": "İzmir",
@@ -149,10 +168,11 @@ def jsonld(p, lg, url):
                       "procedureType": "https://schema.org/SurgicalProcedure",
                       "howPerformed": pr["how"], "preparation": pr.get("prep", ""),
                       "followup": pr.get("follow", ""), "bodyLocation": pr.get("body", "")})
-    if p.get("faqs"):
+    _faqs = _kisa_cevap.faq(p["key"], lg) + list(p.get("faqs") or [])
+    if _faqs:
         graph.append({"@type": "FAQPage", "mainEntity": [
             {"@type": "Question", "name": q,
-             "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in p["faqs"]]})
+             "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in _faqs]})
     for _v in PAGE_VIDEOS.get(p["key"], []):
         graph.append(video_ld(_v))
     _tl = _tanitim.ld(p["key"], lg)
@@ -417,7 +437,7 @@ def render(p, lg, index, avail):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@300;400;500;600{arfont}&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{A}assets/page.css?v=20261129">
+<link rel="stylesheet" href="{A}assets/page.css?v=20261205">
 <script type="application/ld+json">{jsonld(p, lg, url)}</script>
 <style>#ckb{{position:fixed;left:0;right:0;bottom:0;z-index:9999;background:#0B1A38;color:#E6ECF6;padding:14px 18px;display:none;gap:14px;align-items:center;justify-content:center;flex-wrap:wrap;font-size:.86rem;line-height:1.5;box-shadow:0 -2px 18px rgba(0,0,0,.22)}}#ckb p{{margin:0;max-width:62ch}}#ckb .ckbtns{{display:flex;gap:9px;flex:none}}#ckb button{{font:inherit;font-weight:600;border-radius:999px;padding:8px 18px;cursor:pointer;border:1px solid transparent}}#ckOk{{background:#B8934A;color:#0B1A38}}#ckNo{{background:transparent;color:#E6ECF6;border-color:rgba(230,236,246,.4)}}@media(max-width:640px){{#ckb{{flex-direction:column;align-items:stretch;text-align:center;padding:15px}}#ckb .ckbtns{{justify-content:center}}}}</style>
 <div id="ckb" role="region" aria-label="cookie"><p id="ckt"></p><div class="ckbtns"><button id="ckOk"></button><button id="ckNo"></button></div></div>
@@ -484,7 +504,7 @@ else if(c!=='0'){{
 <a class="btn btn-o btn-lg" href="{home}#iletisim">{u['formbtn']}</a>
 </div>
 <p style="font-size:.83rem;color:var(--muted);margin-top:22px;padding-top:16px;border-top:1px solid var(--line)">{u['byline']} <strong style="color:var(--ink)">Doç. Dr. Tahsin Oğuz Acartürk</strong> — {u['bylinesub']} <span style="white-space:nowrap">{u['updated']} <time datetime="{page_modified(p, lg)}">{page_modified_text(p, lg)}</time></span></p>
-{kf}
+{_kisa_cevap.html(p['key'], lg)}{kf}
 <div class="toc"><b>{u['toc']}</b><ol>{toc}</ol></div>
 </div></div>
 {body_html(p)}

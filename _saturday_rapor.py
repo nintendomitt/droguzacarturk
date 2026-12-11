@@ -959,7 +959,9 @@ def html_uret(d):
         n_on = sum(1 for r in ai if r["son"] == "onerildi")
         n_ilk = sum(1 for r in ai if r["ilk"] == "onerildi")
         ts = "".join(f"<tr><td>{_kacis(r['q'])}</td><td class='s'>{_etk(r['ilk'])}</td>"
-                     f"<td class='s'>{_etk(r['son'])}</td><td class='s'>{r['rakip']}</td></tr>" for r in ai)
+                     f"<td class='s'>{_etk(r['son'])}"
+                     + (f"<br><span style='font-size:6.6pt;color:{SOLUK}'>{_tr(r['son_t'])}</span>" if r['son_t'] != son_t else "")
+                     + f"</td><td class='s'>{r['rakip']}</td></tr>" for r in ai)
         A(f'''<section class="sy">
   <header class="sb"><span class="sn">08</span><h2>Yapay zekâ görünürlüğü</h2>
     <div class="sb-alt">Perplexity'de İzmir'deki hasta sorularına verilen cevaplar</div></header>
@@ -973,10 +975,10 @@ def html_uret(d):
   Gemini ve Perplexity gibi yapay zekâ asistanlarına da soruyor. Bu tablo, İzmir'deki hastaların
   sorabileceği soruları Perplexity'ye sorduğumuzda cevapta Doç. Dr. Acartürk'ün önerilip önerilmediğini
   gösterir. Son sütun, aynı cevapta adı geçen diğer hekim/kurum sayısıdır.</p>
-  <table class="t"><thead><tr><th>Soru</th><th class="s">{_tr(ilk_t)}</th><th class="s">{_tr(son_t)}</th>
+  <table class="t"><thead><tr><th>Soru</th><th class="s">{_tr(ilk_t)}</th><th class="s">Son ölçüm</th>
   <th class="s">Diğer isimler</th></tr></thead><tbody>{ts}</tbody></table>
   <p class="dip">Yapay zekâ cevapları gün içinde değişebilir; tek bir ölçüm değil, aylar içindeki
-  eğilim önemlidir. Ölçüm her ayın başında aynı sorularla tekrarlanır.</p>
+  eğilim önemlidir. Ölçüm her ay aynı sorularla tekrarlanır; altında tarih yazan satırlar o sorunun en son ölçüldüğü günü gösterir.</p>
 </section>''')
 
     # ---------------- 8. CALISMALAR ----------------

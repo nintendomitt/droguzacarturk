@@ -2729,8 +2729,9 @@ from _blog_mikrotia import BLOG_MIKROTIA
 from _blog_lipodem2 import BLOG_LIPODEM2
 from _blog_ekim2 import BLOG_EKIM2
 from _blog_kasim import BLOG_KASIM
+from _blog_aralik import BLOG_ARALIK
 
-BLOG += BLOG_HIDRADENIT + BLOG_MIKROTIA + BLOG_LIPODEM2 + BLOG_EKIM2 + BLOG_KASIM
+BLOG += BLOG_HIDRADENIT + BLOG_MIKROTIA + BLOG_LIPODEM2 + BLOG_EKIM2 + BLOG_KASIM + BLOG_ARALIK
 
 # Ikiz yazilarin birlestirilmesi ve sonradan guncellenen yazilar (bkz. _blog_birlesik.py)
 from _blog_birlesik import uygula as _birlestir, REDIRECTS

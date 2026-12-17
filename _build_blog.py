@@ -269,12 +269,13 @@ def related_posts_block(post, harita, by):
 
 # Ana rehber: yazinin bagli oldugu hizmet sayfasi. Lenfodem/lipodem yazilarinda
 # once para sayfasina (hub) baglanilir; capa metni hedef aramayi tasir.
-PILLAR_ONCELIK = ["lenfodem", "lipodem", "hidradenit", "mikrotia"]
+PILLAR_ONCELIK = ["lenfodem", "lipodem", "hidradenit", "mikrotia", "yanik"]
 PILLAR_CAPA = {
     "lenfodem": "İzmir'de lenfödem tedavisi ve cerrahisi",
     "lipodem": "İzmir'de lipödem ameliyatı",
     "hidradenit": "hidradenit (koltuk altı çıbanı) cerrahi tedavisi",
     "mikrotia": "mikrotia kulak onarımı",
+    "yanik": "yanık izi ve kontraktür onarımı",
     "bacakta-lenfodem": "bacakta lenfödem: belirtiler ve tedavi",
     "kolda-lenfodem": "kolda lenfödem ve tedavisi",
     "lenfodem-evreleri": "lenfödem evreleri",
@@ -417,6 +418,9 @@ def main():
     open("sitemap.xml","w",encoding="utf-8").write(sm)
 
     print(f"  blog: {len(live)} yazi yayinda, {len(future)} yazi beklemede")
+    # Almanca blog (/de/blog/) — ayni gunluk yayin akisiyla uretilir.
+    import _build_blog_de
+    _build_blog_de.main()
     if future:
         print("    beklemede:", ", ".join(f"{p['slug']} ({p['date']})" for p in future[:5]))
 

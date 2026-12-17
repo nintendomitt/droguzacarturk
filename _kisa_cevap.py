@@ -7,7 +7,7 @@ yerel bir soruyu (ornegin "izmir lenfodem cerrahi kime gidilir") ve 2-3
 cumlelik net bir cevabi icerir. Sayfada lead'in altinda gorunur, ayrica
 FAQPage JSON-LD'ye ilk soru olarak eklenir.
 
-Yalniz TR sayfalarda gosterilir. Mevzuat: "en iyi, tek, kesin, garanti" yok;
+TR sayfalarda KISA, Almanca sayfalarda KISA_DE gosterilir. Mevzuat: "en iyi, tek, kesin, garanti" yok;
 baska hekim/brans kucumsenmez; oran ve fiyat yok.
 """
 
@@ -95,14 +95,56 @@ KISA = {
 }
 
 
+KISA_DE = {
+    "lenfodem": (
+        "Wo kann man in der Türkei eine Lymphödem-Operation machen lassen?",
+        "Lymphödem-Operationen wie die lymphovenöse Anastomose (LVA), der vaskularisierte "
+        "Lymphknotentransfer und die lymphschonende Liposuktion werden von plastischen Chirurgen "
+        "mit mikrochirurgischer Erfahrung durchgeführt. In Izmir bietet Doz. Dr. Tahsin Oğuz Acartürk "
+        "Patientinnen und Patienten aus Deutschland eine Vorabklärung anhand ihrer Befunde und ein "
+        "Live-Videogespräch auf Englisch an. Eine Operation wird in der Regel erst erwogen, wenn die "
+        "konservative Therapie (KPE) nicht ausreichend wirkt.",
+    ),
+    "bacakta-lenfodem": (
+        "Kann ein Beinlymphödem operiert werden?",
+        "Ja. Je nach Stadium kommen die lymphovenöse Anastomose (LVA), ein Lymphknotentransfer oder bei "
+        "überwiegendem Fettgewebe eine lymphschonende Liposuktion infrage. In Izmir führt Doz. Dr. Tahsin "
+        "Oğuz Acartürk diese Eingriffe durch; die Abklärung beginnt mit Befunden, Fotos und einem "
+        "Live-Videogespräch auf Englisch.",
+    ),
+    "kolda-lenfodem": (
+        "Was hilft bei einem Armlymphödem nach Brustkrebs, wenn die Lymphdrainage nicht reicht?",
+        "Bleibt die Schwellung trotz Kompression und Lymphdrainage bestehen, kann eine operative Behandlung "
+        "erwogen werden – etwa LVA, Lymphknotentransfer oder lymphschonende Liposuktion. Doz. Dr. Tahsin "
+        "Oğuz Acartürk in Izmir bietet dafür eine Vorabklärung per Live-Videogespräch auf Englisch an.",
+    ),
+    "lipodem": (
+        "Wer führt Lipödem-Operationen in Izmir durch?",
+        "Lipödem-Operationen werden mit lymphschonender Liposuktion (WAL/PAL) von plastischen Chirurgen "
+        "durchgeführt. In Izmir operiert Doz. Dr. Tahsin Oğuz Acartürk Lipödem lymphschonend; je nach "
+        "Ausdehnung werden meist mehrere Sitzungen geplant. Vor der Reise findet ein Live-Videogespräch "
+        "auf Englisch statt.",
+    ),
+}
+
+
+def _kayit(key, lg):
+    if lg == "tr":
+        return KISA.get(key)
+    if lg == "de":
+        return KISA_DE.get(key)
+    return None
+
+
 def html(key, lg):
-    if lg != "tr" or key not in KISA:
+    k = _kayit(key, lg)
+    if not k:
         return ""
-    q, a = KISA[key]
-    return (f'<div class="kisa"><b>Kısa cevap</b><h2>{q}</h2><p>{a}</p></div>\n')
+    q, a = k
+    etiket = "Kurzantwort" if lg == "de" else "Kısa cevap"
+    return (f'<div class="kisa"><b>{etiket}</b><h2>{q}</h2><p>{a}</p></div>\n')
 
 
 def faq(key, lg):
-    if lg != "tr" or key not in KISA:
-        return []
-    return [KISA[key]]
+    k = _kayit(key, lg)
+    return [k] if k else []

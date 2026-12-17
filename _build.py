@@ -427,6 +427,19 @@ def render(p, lg, index, avail):
                        f'<div class="rel">{_cards}</div>'
                        f'<p style="margin-top:14px"><a href="blog/">Tüm yazılar →</a></p></div></div></section>')
 
+    elif lg == "de":
+        # Almanca Ratgeber yazilari (_blog_de.py), yalniz yayinda olanlar
+        import datetime as _dt
+        from _blog_de import BLOG_DE
+        _bugun = _dt.date.today().isoformat()
+        _ys = [y for y in BLOG_DE if p["key"] in y.get("related", []) and y["date"] <= _bugun][:4]
+        if _ys:
+            _cards = "".join(f'<a href="blog/{y["slug"]}.html"><b>{y["h1"]}</b><span>{y["cat"]}</span></a>' for y in _ys)
+            yazilar = (f'<section><div class="wrap"><div class="narrow prose">'
+                       f'<span class="tag">Ratgeber</span><h2>Artikel zum Thema</h2>'
+                       f'<div class="rel">{_cards}</div>'
+                       f'<p style="margin-top:14px"><a href="blog/">Alle Ratgeber-Artikel →</a></p></div></div></section>')
+
     creds = "".join(f"<li>{c}</li>" for c in p.get("creds", []))
     surgeon = f'''<section id="cerrah"><div class="wrap"><div class="narrow">
 <span class="tag">{u["surgtag"]}</span>

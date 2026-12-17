@@ -76,4 +76,5 @@ def ana_sayfa_html():
         f'<div class="steps">{adim}</div>'
         f'<div class="faq" style="margin-top:34px">{sss}</div>'
         f'<p class="lead center" style="font-size:.86rem;margin-top:22px">{WARN}</p>'
+        '<p class="center" style="margin-top:18px;text-align:center"><a href="blog/" style="color:var(--primary);text-decoration:underline">Ratgeber: Artikel zu Lymphödem- und Lipödem-Chirurgie →</a></p>'
         '</div></section>\n')

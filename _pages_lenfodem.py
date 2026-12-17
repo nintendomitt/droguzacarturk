@@ -4,8 +4,10 @@ Lenfodem sayfasi — artik uretici sisteme dahil.
 Turkce cikti: lenfodem-lipodem-cerrahisi.html (mevcut dosyanin uzerine yazilir)
 """
 
+from _sonuc_veri import SONUC_BACAK_LENFODEM
+
 LENFODEM = [{
- "key":"lenfodem", "modified":{"tr":"2026-11-03"}, "sources":[("Lymphedema — StatPearls, NCBI Bookshelf","https://www.ncbi.nlm.nih.gov/books/NBK537239/"),("Türkiye Lenfödem ve Lipödem Derneği","https://lenfodemdernegi.org.tr/")], "slug":"lenfodem-lipodem-cerrahisi.html", "prio":"1.0",
+ "key":"lenfodem", "sonuc": SONUC_BACAK_LENFODEM, "modified":{"tr":"2026-12-17"}, "sources":[("Lymphedema — StatPearls, NCBI Bookshelf","https://www.ncbi.nlm.nih.gov/books/NBK537239/"),("Türkiye Lenfödem ve Lipödem Derneği","https://lenfodemdernegi.org.tr/")], "slug":"lenfodem-lipodem-cerrahisi.html", "prio":"1.0",
  "crumb":"Lenfödem ve Lipödem Cerrahisi",
  # HUB sayfasi: ticari sorguyu ("lenfodem tedavisi/cerrahisi/ameliyati") sahiplenir.
  # "nedir", "evreleri", "belirtileri" ifadeleri bilerek cikarildi — bunlarin

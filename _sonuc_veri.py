@@ -1,0 +1,31 @@
+# -*- coding: utf-8 -*-
+"""
+Birden fazla sayfada kullanilan oncesi-sonrasi (sonuc) verileri.
+
+Yonetmelik (RG 12.11.2025/33075 m.7): hasta rizasi alinmis olmali; her gorselde
+cekim tarihi zorunlu. "vakalar" listesi varsa vakalar yan yana, aralarinda dikey
+ayracla gosterilir (_build.py). Yabanci dil metinleri: _sonuc_i18n.py.
+"""
+
+SONUC_BACAK_LENFODEM = {
+    "yayinda": True,
+    "baslik": "Bacakta lenfödem: tedavi öncesi ve sonrası",
+    "aciklama": "Bacak lenfödemi olan iki hastamızın tedavi öncesi ve sonrası görünümü.",
+    "konu": "Bacakta lenfödem (alt ekstremite lenfödemi)",
+    "vakalar": [
+        {"ad": "Vaka 1 · İleri evre bacak lenfödemi",
+         "oncesi": {"src": "assets/sonuc/bacakta-lenfodem-tedavi-oncesi", "w": 500, "h": 1000,
+                    "tarih": "23 Ocak 2023", "iso": "2023-01-23", "etiket": "Tedavi öncesi",
+                    "alt": "İleri evre bacak lenfödemi: dizden ayak bileğine belirgin şişlik ve deri kıvrımları — tedavi öncesi görünüm"},
+         "sonrasi": {"src": "assets/sonuc/bacakta-lenfodem-tedavi-sonrasi", "w": 500, "h": 1000,
+                     "tarih": "28 Ekim 2024", "iso": "2024-10-28", "etiket": "Tedavi sonrası",
+                     "alt": "Bacakta lenfödem tedavisi sonrası: bacak hacminde azalma ve belirginleşen diz ile baldır hatları"}},
+        {"ad": "Vaka 2 · Tek bacakta lenfödem, 6. hafta",
+         "oncesi": {"src": "assets/sonuc/bacakta-lenfodem-2-tedavi-oncesi", "w": 1000, "h": 1157,
+                    "tarih": "5 Ekim 2026", "iso": "2026-10-05", "etiket": "Tedavi öncesi",
+                    "alt": "Sol bacakta lenfödem: diz altından ayak sırtına uzanan şişlik ve ayak bileğinde kıvrım — tedavi öncesi, iki bacak önden"},
+         "sonrasi": {"src": "assets/sonuc/bacakta-lenfodem-2-tedavi-sonrasi", "w": 1000, "h": 1157,
+                     "tarih": "24 Kasım 2026", "iso": "2026-11-24", "etiket": "Tedavi sonrası",
+                     "alt": "Sol bacakta lenfödem, tedavinin 6. haftası: ayak bileği ve ayak sırtında şişliğin azalması — iki bacak önden"}},
+    ],
+}

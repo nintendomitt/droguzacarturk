@@ -142,6 +142,11 @@ PHYSICIAN_KNOWS = [
 ]
 
 
+def _vakalar(so):
+    """Oncesi-sonrasi verisindeki vakalar: 'vakalar' listesi ya da tek vaka."""
+    return so.get("vakalar") or [so]
+
+
 def jsonld(p, lg, url):
     u = UI[lg]
     graph = [{
@@ -182,9 +187,10 @@ def jsonld(p, lg, url):
     _so = p.get("sonuc")
     _so = sonuc_yerel(_so, p["key"], lg) if _so else None
     if _so and _so.get("yayinda"):
-        for _k in ("oncesi", "sonrasi"):
-            _d = _so[_k]
-            graph.append({"@type": "ImageObject", "@id": url + "#gorsel-" + _k,
+        for _vi, _v in enumerate(_vakalar(_so)):
+          for _k in ("oncesi", "sonrasi"):
+            _d = _v[_k]
+            graph.append({"@type": "ImageObject", "@id": url + "#gorsel-" + ("" if _vi == 0 else f"{_vi+1}-") + _k,
                 "contentUrl": BASE + "/" + _d["src"] + ".jpg", "url": BASE + "/" + _d["src"] + ".jpg",
                 "name": _so["baslik"] + " — " + _d["etiket"], "caption": _d.get("alt") or _d["etiket"],
                 "description": _so["aciklama"], "width": _d["w"], "height": _d["h"],
@@ -315,7 +321,7 @@ def render(p, lg, index, avail):
         "warn": "Her cerrahi veya girişimsel işlemde sonuçlar kişiden kişiye değişiklik gösterebilir. İşlem öncesinde hekiminizden detaylı görüş almanız önerilir.",
         "legal": "Görseller Doç. Dr. Tahsin Oğuz Acartürk'ün gerçek hastasına aittir ve hastanın Görsel İçerik Kaydetme ve İşleme Onam Formu ile alınan yazılı açık rızasıyla, bilgilendirme amacıyla paylaşılmıştır. Fotoğraflarda rötuş, filtre veya düzenleme yapılmamıştır; yalnızca işlem bölgesi dışındaki alanlar kırpılmıştır."})
     if _so and _so.get("yayinda"):
-        _eksik = [k + ".tarih" for k in ("oncesi", "sonrasi") if not _so[k].get("tarih")]
+        _eksik = [k + ".tarih" for _v in _vakalar(_so) for k in ("oncesi", "sonrasi") if not _v[k].get("tarih")]
         if _eksik:
             raise SystemExit(f"[{p['key']}] öncesi-sonrası yayında ama zorunlu tarih eksik: {_eksik}")
         def _fig(d, cls):
@@ -324,11 +330,23 @@ def render(p, lg, index, avail):
                     f'<img src="{A}{d["src"]}.jpg" width="{d["w"]}" height="{d["h"]}" loading="lazy" '
                     f'alt="{d.get("alt") or d["etiket"]}" decoding="async"></picture></div>'
                     f'<figcaption><b>{d["etiket"]}</b><span>{_su["cekim"]}: {d["tarih"]}</span></figcaption></figure>')
-        sonuc_html = (f'<section class="ba-sec{" ba-uzun" if _so.get("oran") == "uzun" else ""}" id="sonuc"><div class="wrap">'
+        def _coklu(so):
+            # Vakalar yan yana; her vakanin genisligi gorsel oranina gore (esit yukseklik), arada dikey ayrac.
+            parca = []
+            for i, v in enumerate(so["vakalar"]):
+                o = v["oncesi"]; oran = 2 * o["w"] / o["h"]
+                if i:
+                    parca.append('<div class="ba-ayrac" role="separator" aria-hidden="true"></div>')
+                parca.append(f'<div class="ba-vaka" style="flex:{oran:.3f} 1 0">'
+                             f'<p class="ba-vaka-ad">{v.get("ad", "")}</p>'
+                             f'<div class="ba-grid" style="--ba-ar:{o["w"]}/{o["h"]}">'
+                             f'{_fig(v["oncesi"], "pre")}{_fig(v["sonrasi"], "post")}</div></div>')
+            return '<div class="ba-vakalar">' + "".join(parca) + '</div>'
+        sonuc_html = (f'<section class="ba-sec{" ba-uzun" if _so.get("oran") == "uzun" else ""}{" ba-coklu" if _so.get("vakalar") else ""}" id="sonuc"><div class="wrap">'
             f'<div class="vd-head"><p class="eyebrow">{_su["eyebrow"]}</p><h2>{_so["baslik"]}</h2>'
             f'<p class="lead">{_so["aciklama"]}</p></div>'
-            f'<div class="ba-grid">{_fig(_so["oncesi"], "pre")}{_fig(_so["sonrasi"], "post")}</div>'
-            f'<div class="ba-legal"><p class="ba-warn">{_su["warn"]}</p>'
+            + (_coklu(_so) if _so.get("vakalar") else f'<div class="ba-grid">{_fig(_so["oncesi"], "pre")}{_fig(_so["sonrasi"], "post")}</div>')
+            + f'<div class="ba-legal"><p class="ba-warn">{_su["warn"]}</p>'
             f'<p>{(_su["islem"] + ": " + _so["islem_tarihi"] + ". ") if _so.get("islem_tarihi") else ""}{_su["legal"]}</p></div></div></section>'
             # Kaydirinca yumusak belirme: JS yoksa ya da hareket azaltma aciksa gorseller dogrudan gorunur.
             "<script>(function(){var s=document.getElementById('sonuc');if(!s||!('IntersectionObserver' in window)"
@@ -437,7 +455,7 @@ def render(p, lg, index, avail):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@300;400;500;600{arfont}&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{A}assets/page.css?v=20261205">
+<link rel="stylesheet" href="{A}assets/page.css?v=20261217">
 <script type="application/ld+json">{jsonld(p, lg, url)}</script>
 <style>#ckb{{position:fixed;left:0;right:0;bottom:0;z-index:9999;background:#0B1A38;color:#E6ECF6;padding:14px 18px;display:none;gap:14px;align-items:center;justify-content:center;flex-wrap:wrap;font-size:.86rem;line-height:1.5;box-shadow:0 -2px 18px rgba(0,0,0,.22)}}#ckb p{{margin:0;max-width:62ch}}#ckb .ckbtns{{display:flex;gap:9px;flex:none}}#ckb button{{font:inherit;font-weight:600;border-radius:999px;padding:8px 18px;cursor:pointer;border:1px solid transparent}}#ckOk{{background:#B8934A;color:#0B1A38}}#ckNo{{background:transparent;color:#E6ECF6;border-color:rgba(230,236,246,.4)}}@media(max-width:640px){{#ckb{{flex-direction:column;align-items:stretch;text-align:center;padding:15px}}#ckb .ckbtns{{justify-content:center}}}}</style>
 <div id="ckb" role="region" aria-label="cookie"><p id="ckt"></p><div class="ckbtns"><button id="ckOk"></button><button id="ckNo"></button></div></div>
@@ -641,8 +659,9 @@ def main():
             _so = p.get("sonuc")
             _so = sonuc_yerel(_so, p["key"], lg) if _so else None
             if _so and _so.get("yayinda"):
-                for _k in ("oncesi", "sonrasi"):
-                    x.append(f'    <image:image><image:loc>{BASE}/{_so[_k]["src"]}.jpg</image:loc></image:image>')
+                for _v in _vakalar(_so):
+                    for _k in ("oncesi", "sonrasi"):
+                        x.append(f'    <image:image><image:loc>{BASE}/{_v[_k]["src"]}.jpg</image:loc></image:image>')
             x.append("  </url>")
             n += 1
     x.append("</urlset>")

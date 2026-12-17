@@ -56,35 +56,65 @@ SAYFA = {
  },
  "bacakta-lenfodem": {
   "en": {"baslik": "Leg lymphedema: before and after treatment",
-         "aciklama": "Before and after treatment in a patient with advanced lymphedema of the leg.",
+         "aciklama": "Before and after treatment in two of our patients with leg lymphedema.",
          "konu": "Lymphedema of the leg (lower limb lymphedema)",
-         "oncesi": {"etiket": "Before treatment", "tarih": "23 January 2023",
-                    "alt": "Advanced leg lymphedema: marked swelling and skin folds from knee to ankle — before treatment"},
-         "sonrasi": {"etiket": "After treatment", "tarih": "28 October 2024",
-                     "alt": "Leg lymphedema after treatment: reduced leg volume with clearer knee and calf contours"}},
+         "vakalar": [
+          {"ad": "Case 1 · Advanced leg lymphedema",
+           "oncesi": {"etiket": "Before treatment", "tarih": "23 January 2023",
+                      "alt": "Advanced leg lymphedema: marked swelling and skin folds from knee to ankle — before treatment"},
+           "sonrasi": {"etiket": "After treatment", "tarih": "28 October 2024",
+                       "alt": "Leg lymphedema after treatment: reduced leg volume with clearer knee and calf contours"}},
+          {"ad": "Case 2 · One-sided leg lymphedema, week 6",
+           "oncesi": {"etiket": "Before treatment", "tarih": "5 October 2026",
+                      "alt": "Lymphedema of the left leg: swelling from below the knee to the top of the foot with an ankle skin fold — before treatment, both legs from the front"},
+           "sonrasi": {"etiket": "After treatment", "tarih": "24 November 2026",
+                       "alt": "Lymphedema of the left leg, week 6 of treatment: less swelling at the ankle and top of the foot — both legs from the front"}}]},
   "de": {"baslik": "Lymphödem des Beins: vor und nach der Behandlung",
-         "aciklama": "Vor und nach der Behandlung bei einem Patienten mit fortgeschrittenem Lymphödem des Beins.",
+         "aciklama": "Vor und nach der Behandlung bei zwei unserer Patienten mit Beinlymphödem.",
          "konu": "Lymphödem des Beins (Lymphödem der unteren Extremität)",
-         "oncesi": {"etiket": "Vor der Behandlung", "tarih": "23. Januar 2023",
-                    "alt": "Fortgeschrittenes Beinlymphödem: deutliche Schwellung und Hautfalten vom Knie bis zum Knöchel — vor der Behandlung"},
-         "sonrasi": {"etiket": "Nach der Behandlung", "tarih": "28. Oktober 2024",
-                     "alt": "Beinlymphödem nach der Behandlung: geringeres Beinvolumen, deutlichere Knie- und Wadenkontur"}},
+         "vakalar": [
+          {"ad": "Fall 1 · Fortgeschrittenes Beinlymphödem",
+           "oncesi": {"etiket": "Vor der Behandlung", "tarih": "23. Januar 2023",
+                      "alt": "Fortgeschrittenes Beinlymphödem: deutliche Schwellung und Hautfalten vom Knie bis zum Knöchel — vor der Behandlung"},
+           "sonrasi": {"etiket": "Nach der Behandlung", "tarih": "28. Oktober 2024",
+                       "alt": "Beinlymphödem nach der Behandlung: geringeres Beinvolumen, deutlichere Knie- und Wadenkontur"}},
+          {"ad": "Fall 2 · Einseitiges Beinlymphödem, 6. Woche",
+           "oncesi": {"etiket": "Vor der Behandlung", "tarih": "5. Oktober 2026",
+                      "alt": "Lymphödem des linken Beins: Schwellung vom Unterschenkel bis zum Fußrücken mit Hautfalte am Knöchel — vor der Behandlung, beide Beine von vorn"},
+           "sonrasi": {"etiket": "Nach der Behandlung", "tarih": "24. November 2026",
+                       "alt": "Lymphödem des linken Beins, 6. Behandlungswoche: geringere Schwellung an Knöchel und Fußrücken — beide Beine von vorn"}}]},
   "ru": {"baslik": "Лимфедема ноги: до и после лечения",
-         "aciklama": "До и после лечения у пациента с запущенной лимфедемой ноги.",
+         "aciklama": "До и после лечения у двух наших пациентов с лимфедемой ноги.",
          "konu": "Лимфедема ноги (лимфедема нижней конечности)",
-         "oncesi": {"etiket": "До лечения", "tarih": "23 января 2023 г.",
-                    "alt": "Запущенная лимфедема ноги: выраженный отёк и кожные складки от колена до лодыжки — до лечения"},
-         "sonrasi": {"etiket": "После лечения", "tarih": "28 октября 2024 г.",
-                     "alt": "Лимфедема ноги после лечения: уменьшение объёма ноги, более чёткие контуры колена и голени"}},
+         "vakalar": [
+          {"ad": "Случай 1 · Запущенная лимфедема ноги",
+           "oncesi": {"etiket": "До лечения", "tarih": "23 января 2023 г.",
+                      "alt": "Запущенная лимфедема ноги: выраженный отёк и кожные складки от колена до лодыжки — до лечения"},
+           "sonrasi": {"etiket": "После лечения", "tarih": "28 октября 2024 г.",
+                       "alt": "Лимфедема ноги после лечения: уменьшение объёма ноги, более чёткие контуры колена и голени"}},
+          {"ad": "Случай 2 · Односторонняя лимфедема ноги, 6-я неделя",
+           "oncesi": {"etiket": "До лечения", "tarih": "5 октября 2026 г.",
+                      "alt": "Лимфедема левой ноги: отёк от голени до тыла стопы, складка в области лодыжки — до лечения, обе ноги спереди"},
+           "sonrasi": {"etiket": "После лечения", "tarih": "24 ноября 2026 г.",
+                       "alt": "Лимфедема левой ноги, 6-я неделя лечения: уменьшение отёка в области лодыжки и тыла стопы — обе ноги спереди"}}]},
   "ar": {"baslik": "الوذمة اللمفية في الساق: قبل العلاج وبعده",
-         "aciklama": "قبل العلاج وبعده لدى مريض مصاب بوذمة لمفية متقدمة في الساق.",
+         "aciklama": "قبل العلاج وبعده لدى اثنين من مرضانا المصابين بالوذمة اللمفية في الساق.",
          "konu": "الوذمة اللمفية في الساق (الطرف السفلي)",
-         "oncesi": {"etiket": "قبل العلاج", "tarih": "23 يناير 2023",
-                    "alt": "وذمة لمفية متقدمة في الساق: تورم واضح وطيات جلدية من الركبة إلى الكاحل — قبل العلاج"},
-         "sonrasi": {"etiket": "بعد العلاج", "tarih": "28 أكتوبر 2024",
-                     "alt": "الوذمة اللمفية في الساق بعد العلاج: انخفاض حجم الساق ووضوح حدود الركبة وربلة الساق"}},
- },
-}
+         "vakalar": [
+          {"ad": "الحالة 1 · وذمة لمفية متقدمة في الساق",
+           "oncesi": {"etiket": "قبل العلاج", "tarih": "23 يناير 2023",
+                      "alt": "وذمة لمفية متقدمة في الساق: تورم واضح وطيات جلدية من الركبة إلى الكاحل — قبل العلاج"},
+           "sonrasi": {"etiket": "بعد العلاج", "tarih": "28 أكتوبر 2024",
+                       "alt": "الوذمة اللمفية في الساق بعد العلاج: انخفاض حجم الساق ووضوح حدود الركبة وربلة الساق"}},
+          {"ad": "الحالة 2 · وذمة لمفية في ساق واحدة، الأسبوع السادس",
+           "oncesi": {"etiket": "قبل العلاج", "tarih": "5 أكتوبر 2026",
+                      "alt": "وذمة لمفية في الساق اليسرى: تورم من أسفل الركبة حتى ظهر القدم مع طية عند الكاحل — قبل العلاج، الساقان من الأمام"},
+           "sonrasi": {"etiket": "بعد العلاج", "tarih": "24 نوفمبر 2026",
+                       "alt": "وذمة لمفية في الساق اليسرى، الأسبوع السادس من العلاج: تراجع التورم عند الكاحل وظهر القدم — الساقان من الأمام"}}]},
+ },}
+
+
+SAYFA["lenfodem"] = SAYFA["bacakta-lenfodem"]
 
 
 def yerel(so, key, lg):
@@ -100,6 +130,20 @@ def yerel(so, key, lg):
             out[k] = t[k]
     if so.get("islem_tarihi"):
         out["islem_tarihi"] = t.get("islem_tarihi", so["islem_tarihi"])
+    if so.get("vakalar"):
+        tv = t.get("vakalar") or []
+        if len(tv) != len(so["vakalar"]):
+            return None
+        vs = []
+        for v, tvv in zip(so["vakalar"], tv):
+            nv = dict(v)
+            if "ad" in tvv:
+                nv["ad"] = tvv["ad"]
+            for k in ("oncesi", "sonrasi"):
+                d = dict(v[k]); d.update(tvv[k]); nv[k] = d
+            vs.append(nv)
+        out["vakalar"] = vs
+        return out
     for k in ("oncesi", "sonrasi"):
         d = dict(so[k])
         d.update(t[k])

@@ -9,8 +9,8 @@ kisiye ozel teklifi iletir -> hasta hazirsa rezervasyon.
 Yalniz /de/ sayfalarinda gorunur: Almanca anasayfa (_ana_dil.py) ve
 asagidaki SAYFALAR (_build.py bolum olarak ekler).
 Mevzuat (RG 12.11.2025/33075 m.7): fiyat, indirim, "kostenlos" vaadi, sonuc
-garantisi yok. Gorusme dili ve ucretsiz olma durumu sitede yazilmadi
-(klinikten teyit bekleniyor).
+garantisi yok. Gorusme dili: Ingilizce, canli (klinik teyidi 17 Aralik 2026).
+"Ucretsiz/kostenlos" ifadesi kullanilmaz (karar, 17 Aralik 2026).
 """
 
 SAYFALAR = {"lenfodem", "bacakta-lenfodem", "kolda-lenfodem", "lipodem", "lipodem-nedir"}
@@ -21,7 +21,7 @@ ADIMLAR = [
      "vorhandene Befunde (z. B. Lymphszintigrafie, Arztbriefe) und Fotos der betroffenen "
      "Körperregion helfen bei der ersten Einschätzung."),
     ("Video-Vorgespräch",
-     "In einem etwa 15-minütigen Videogespräch spricht Doz. Dr. Acartürk persönlich mit Ihnen. "
+     "In einem etwa 15-minütigen Live-Videogespräch auf Englisch spricht Doz. Dr. Acartürk persönlich mit Ihnen. "
      "Er klärt, ob eine Operation für Sie infrage kommt und welche Untersuchungen noch nötig sind."),
     ("Schriftliche Informationen",
      "Nach dem Gespräch erhalten Sie von unserer Assistenz schriftliche Informationen zu Klinik, "
@@ -33,9 +33,11 @@ ADIMLAR = [
 ]
 
 FAQ = [
+    ("In welcher Sprache findet das Gespräch statt?",
+     "Das Video-Vorgespräch mit Doz. Dr. Acartürk wird live auf Englisch geführt."),
     ("Kann ich mich vorab beraten lassen, ohne nach Izmir zu reisen?",
      "Ja. Die erste Einschätzung erfolgt anhand Ihrer Nachricht, Ihrer Befunde und eines kurzen "
-     "Videogesprächs. Die endgültige Operationsplanung erfolgt nach der persönlichen Untersuchung in Izmir."),
+     "Live-Videogesprächs auf Englisch. Die endgültige Operationsplanung erfolgt nach der persönlichen Untersuchung in Izmir."),
     ("Welche Unterlagen sollte ich vorbereiten?",
      "Hilfreich sind Arztbriefe, Befunde bildgebender Untersuchungen (Lymphszintigrafie, ICG-Lymphografie, "
      "MRT), Angaben zu bisherigen Behandlungen wie Kompression und Lymphdrainage sowie aktuelle Fotos."),

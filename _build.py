@@ -334,15 +334,17 @@ def render(p, lg, index, avail):
                     f'alt="{d.get("alt") or d["etiket"]}" decoding="async"></picture></div>'
                     f'<figcaption><b>{d["etiket"]}</b><span>{_su["cekim"]}: {d["tarih"]}</span></figcaption></figure>')
         def _coklu(so):
-            # Vakalar yan yana; her vakanin genisligi gorsel oranina gore (esit yukseklik), arada dikey ayrac.
+            # Olgular yan yana, ESIT genislikte ve ayni cerceve oraninda (3:4); arada dikey ayrac.
+            # Cerceveye gore daha uzun/dar gorsel kirpilmaz, koyu zeminde tamami gosterilir (contain).
             parca = []
             for i, v in enumerate(so["vakalar"]):
-                o = v["oncesi"]; oran = 2 * o["w"] / o["h"]
+                o = v["oncesi"]
+                tam = ' ba-tam' if o["w"] / o["h"] < 0.7 else ''
                 if i:
                     parca.append('<div class="ba-ayrac" role="separator" aria-hidden="true"></div>')
-                parca.append(f'<div class="ba-vaka" style="flex:{oran:.4f} 1 16px">'
+                parca.append(f'<div class="ba-vaka{tam}">'
                              f'<p class="ba-vaka-ad">{v.get("ad", "")}</p>'
-                             f'<div class="ba-grid" style="--ba-ar:{o["w"]}/{o["h"]}">'
+                             f'<div class="ba-grid">'
                              f'{_fig(v["oncesi"], "pre")}{_fig(v["sonrasi"], "post")}</div></div>')
             return '<div class="ba-vakalar">' + "".join(parca) + '</div>'
         sonuc_html = (f'<section class="ba-sec{" ba-uzun" if _so.get("oran") == "uzun" else ""}{" ba-coklu" if _so.get("vakalar") else ""}" id="sonuc"><div class="wrap">'
@@ -458,7 +460,7 @@ def render(p, lg, index, avail):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@300;400;500;600{arfont}&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{A}assets/page.css?v=20261217b">
+<link rel="stylesheet" href="{A}assets/page.css?v=20261218">
 <script type="application/ld+json">{jsonld(p, lg, url)}</script>
 <style>#ckb{{position:fixed;left:0;right:0;bottom:0;z-index:9999;background:#0B1A38;color:#E6ECF6;padding:14px 18px;display:none;gap:14px;align-items:center;justify-content:center;flex-wrap:wrap;font-size:.86rem;line-height:1.5;box-shadow:0 -2px 18px rgba(0,0,0,.22)}}#ckb p{{margin:0;max-width:62ch}}#ckb .ckbtns{{display:flex;gap:9px;flex:none}}#ckb button{{font:inherit;font-weight:600;border-radius:999px;padding:8px 18px;cursor:pointer;border:1px solid transparent}}#ckOk{{background:#B8934A;color:#0B1A38}}#ckNo{{background:transparent;color:#E6ECF6;border-color:rgba(230,236,246,.4)}}@media(max-width:640px){{#ckb{{flex-direction:column;align-items:stretch;text-align:center;padding:15px}}#ckb .ckbtns{{justify-content:center}}}}</style>
 <div id="ckb" role="region" aria-label="cookie"><p id="ckt"></p><div class="ckbtns"><button id="ckOk"></button><button id="ckNo"></button></div></div>

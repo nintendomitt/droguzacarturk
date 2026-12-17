@@ -10,6 +10,7 @@
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="author" content="Doç. Dr. Tahsin Oğuz Acartürk">
 <link rel="alternate" hreflang="tr" href="https://www.droguzacarturk.com/">
+<link rel="alternate" hreflang="de" href="https://www.droguzacarturk.com/de/">
 <link rel="alternate" hreflang="x-default" href="https://www.droguzacarturk.com/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="tr_TR">
@@ -615,8 +616,13 @@ var o=a.getAttribute('data-href-tr');if(o===null){o=a.getAttribute('href');if(/^
 var slug=o.split('#')[0];a.setAttribute('href',(l!=='tr'&&LP.indexOf(slug)>-1)?l+'/'+o:o);
 });
 }
+// Almanca anasayfa ayri adreste (/de/): takip ve SEO ayrimi icin. _ana_dil.py uretir.
+var SL=window.STATIC_LANG||null;
 document.querySelectorAll('.langs button').forEach(function(b){
-b.addEventListener('click',function(){setLang(b.dataset.lang)});
+b.addEventListener('click',function(){var l=b.dataset.lang;
+if(SL){if(l!==SL){try{localStorage.setItem('lang',l)}catch(e){}location.href='../'}return}
+if(l==='de'){try{localStorage.setItem('lang','de')}catch(e){}location.href='de/';return}
+setLang(l)});
 });
 var WA='905449714801';
 var FT={
@@ -645,10 +651,13 @@ try{window.__waEvent&&window.__waEvent('form')}catch(_e){}
 window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(lines.join('\n')),'_blank','noopener');
 });
 (function(){
+if(SL){try{localStorage.setItem('lang',SL)}catch(e){}return}
 var saved=null;try{saved=localStorage.getItem('lang')}catch(e){}
 var nav0=(navigator.language||'tr').slice(0,2).toLowerCase();
 var auto=['tr','en','de','ru','ar'].indexOf(nav0)>-1?nav0:'tr';
-setLang(saved||auto);
+var l=saved||auto;
+if(l==='de'){location.replace('de/');return}
+setLang(l);
 })();</script>
 <script src="assets/tanitim.js" defer></script>
 </body>

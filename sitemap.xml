@@ -1837,6 +1837,13 @@
     <xhtml:link rel="alternate" hreflang="ar" href="https://www.droguzacarturk.com/ar/lip-lift-bisektomi-kulak-estetigi.html"/>
   </url>
   <url>
+    <loc>https://www.droguzacarturk.com/de/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.droguzacarturk.com/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.droguzacarturk.com/de/"/>
+  </url>
+  <url>
     <loc>https://www.droguzacarturk.com/blog/</loc>
     <lastmod>2026-12-17</lastmod>
     <changefreq>weekly</changefreq>

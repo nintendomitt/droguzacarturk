@@ -19,6 +19,9 @@ from _ui import UI, LANGS, LANGNAME, RTL, LOCALE, DATE_TR
 from _sonuc_i18n import yerel as sonuc_yerel, UI as SONUC_UI
 import _tanitim
 import _kisa_cevap
+import _ana_dil, _de_patient
+# Anasayfasi ayri adreste statik uretilen diller (/de/). Digerleri / adresine yonlenir.
+ANA_DIL = ("de",)
 from _baslik import bb, bb_html
 from _videos import PAGE_VIDEOS, VIDEOS, REELS, CHANNEL, INSTAGRAM, card as video_card, video_ld
 
@@ -621,6 +624,8 @@ def main():
         avail = [l for l in LANGS if p["key"] in _AVAIL[l]]
         for lg in avail:
             m = merged(p, trans, lg)
+            if lg == "de" and p["key"] in _de_patient.SAYFALAR:
+                m = dict(m); m["sections"] = list(m["sections"]) + [_de_patient.bolum()]
             d = "" if lg == "tr" else lg
             if d:
                 os.makedirs(d, exist_ok=True)
@@ -664,6 +669,11 @@ def main():
                         x.append(f'    <image:image><image:loc>{BASE}/{_v[_k]["src"]}.jpg</image:loc></image:image>')
             x.append("  </url>")
             n += 1
+    for lg in ANA_DIL:
+        x.append(f"  <url>\n    <loc>{BASE}/{lg}/</loc>\n    <changefreq>weekly</changefreq>\n    <priority>0.9</priority>\n"
+                 f'    <xhtml:link rel="alternate" hreflang="tr" href="{BASE}/"/>\n'
+                 f'    <xhtml:link rel="alternate" hreflang="{lg}" href="{BASE}/{lg}/"/>\n  </url>')
+        n += 1
     x.append("</urlset>")
     open("sitemap.xml", "w", encoding="utf-8").write("\n".join(x) + "\n")
     print(f"\n  toplam {total} sayfa · sitemap {n} URL")
@@ -693,8 +703,12 @@ def main():
             '<script>try{localStorage.setItem("lang","%s")}catch(e){}location.replace("/");</script>\n'
             '</body>\n</html>\n'
         ) % (lg, rtl, LANGNAMES.get(lg, lg), SITE["base"], lg)
+        if lg in ANA_DIL:
+            continue   # gercek dil anasayfasi asagida uretilir
         open(os.path.join(lg, "index.html"), "w", encoding="utf-8").write(html_doc)
-    print(f"  dil klasoru index.html: {len(LANGS)-1} adet")
+    for lg in ANA_DIL:
+        _ana_dil.render_home(lg, _de_patient.ana_sayfa_html() if lg == "de" else "")
+    print(f"  dil klasoru index.html: {len(LANGS)-1} adet (gercek anasayfa: {', '.join(ANA_DIL)})")
 
 
 if __name__ == "__main__":

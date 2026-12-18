@@ -34,6 +34,11 @@ jobs:
         with:
           python-version: "3.11"
 
+      - name: Bagimliliklar
+        # _ana_dil.py (Almanca anasayfa /de/) HTML'i BeautifulSoup ile isler.
+        # 18 Aralik 2026 calismasi bu paket kurulu olmadigi icin "Derle" adiminda dustu.
+        run: pip install --quiet beautifulsoup4
+
       - name: Yayin oncesi durum
         run: |
           python3 - <<'EOF'

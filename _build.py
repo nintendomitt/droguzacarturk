@@ -196,7 +196,7 @@ def jsonld(p, lg, url):
             graph.append({"@type": "ImageObject", "@id": url + "#gorsel-" + ("" if _vi == 0 else f"{_vi+1}-") + _k,
                 "contentUrl": BASE + "/" + _d["src"] + ".jpg", "url": BASE + "/" + _d["src"] + ".jpg",
                 "name": _so["baslik"] + " — " + _d["etiket"], "caption": _d.get("alt") or _d["etiket"],
-                "description": _so["aciklama"], "width": _d["w"], "height": _d["h"],
+                "description": _so.get("aciklama") or _so["baslik"], "width": _d["w"], "height": _d["h"],
                 "encodingFormat": "image/jpeg", "inLanguage": lg, "dateCreated": _d["iso"],
                 "creator": {"@id": BASE + "/#physician"}, "creditText": "Doç. Dr. Tahsin Oğuz Acartürk",
                 "copyrightNotice": "© Doç. Dr. Tahsin Oğuz Acartürk",
@@ -333,24 +333,34 @@ def render(p, lg, index, avail):
                     f'<img src="{A}{d["src"]}.jpg" width="{d["w"]}" height="{d["h"]}" loading="lazy" '
                     f'alt="{d.get("alt") or d["etiket"]}" decoding="async"></picture></div>'
                     f'<figcaption><b>{d["etiket"]}</b><span>{_su["cekim"]}: {d["tarih"]}</span></figcaption></figure>')
+        def _ad(v):
+            return (f'<p class="ba-vaka-ad">{v.get("ad", "")}'
+                    + (f'<span class="ba-vaka-islem">{v["islem"]}</span>' if v.get("islem") else "") + '</p>')
         def _coklu(so):
             # Olgular yan yana, ESIT genislikte ve ayni cerceve oraninda (3:4); arada dikey ayrac.
             # Cerceveye gore daha uzun/dar gorsel kirpilmaz, koyu zeminde tamami gosterilir (contain).
+            # "genis": True olan olgu (yatay fotograf) kirpilmadan alt satirda, tam genislikte gosterilir.
+            dar = [v for v in so["vakalar"] if not v.get("genis")]
+            genis = [v for v in so["vakalar"] if v.get("genis")]
             parca = []
-            for i, v in enumerate(so["vakalar"]):
+            for i, v in enumerate(dar):
                 o = v["oncesi"]
                 tam = ' ba-tam' if o["w"] / o["h"] < 0.7 else ''
                 if i:
                     parca.append('<div class="ba-ayrac" role="separator" aria-hidden="true"></div>')
-                parca.append(f'<div class="ba-vaka{tam}">'
-                             f'<p class="ba-vaka-ad">{v.get("ad", "")}'
-                             + (f'<span class="ba-vaka-islem">{v["islem"]}</span>' if v.get("islem") else "") + '</p>'
-                             f'<div class="ba-grid">'
+                parca.append(f'<div class="ba-vaka{tam}">{_ad(v)}<div class="ba-grid">'
                              f'{_fig(v["oncesi"], "pre")}{_fig(v["sonrasi"], "post")}</div></div>')
-            return '<div class="ba-vakalar">' + "".join(parca) + '</div>'
+            out = '<div class="ba-vakalar' + (' tek' if len(dar) == 1 else '') + '">' + "".join(parca) + '</div>' if dar else ''
+            for v in genis:
+                figs = "".join(
+                    f'<div class="ba-genis-hucre" style="flex:{d["w"]/d["h"]:.4f} 1 0;--ba-ar:{d["w"]}/{d["h"]}">{_fig(d, c)}</div>'
+                    for d, c in ((v["oncesi"], "pre"), (v["sonrasi"], "post")))
+                out += ('<div class="ba-ayrac-yatay" role="separator" aria-hidden="true"></div>'
+                        f'<div class="ba-vaka ba-genis">{_ad(v)}<div class="ba-genis-grid">{figs}</div></div>')
+            return out
         sonuc_html = (f'<section class="ba-sec{" ba-uzun" if _so.get("oran") == "uzun" else ""}{" ba-coklu" if _so.get("vakalar") else ""}" id="sonuc"><div class="wrap">'
             f'<div class="vd-head"><p class="eyebrow">{_su["eyebrow"]}</p><h2>{_so["baslik"]}</h2>'
-            f'<p class="lead">{_so["aciklama"]}</p></div>'
+            + (f'<p class="lead">{_so["aciklama"]}</p>' if _so.get("aciklama") else '') + '</div>'
             + (_coklu(_so) if _so.get("vakalar") else f'<div class="ba-grid">{_fig(_so["oncesi"], "pre")}{_fig(_so["sonrasi"], "post")}</div>')
             + f'<div class="ba-legal"><p class="ba-warn">{_su["warn"]}</p>'
             f'<p>{(_su["islem"] + ": " + _so["islem_tarihi"] + ". ") if _so.get("islem_tarihi") else ""}{_su["legal"]}</p></div></div></section>'
@@ -474,7 +484,7 @@ def render(p, lg, index, avail):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@300;400;500;600{arfont}&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{A}assets/page.css?v=20261222">
+<link rel="stylesheet" href="{A}assets/page.css?v=20261223">
 <script type="application/ld+json">{jsonld(p, lg, url)}</script>
 <style>#ckb{{position:fixed;left:0;right:0;bottom:0;z-index:9999;background:#0B1A38;color:#E6ECF6;padding:14px 18px;display:none;gap:14px;align-items:center;justify-content:center;flex-wrap:wrap;font-size:.86rem;line-height:1.5;box-shadow:0 -2px 18px rgba(0,0,0,.22)}}#ckb p{{margin:0;max-width:62ch}}#ckb .ckbtns{{display:flex;gap:9px;flex:none}}#ckb button{{font:inherit;font-weight:600;border-radius:999px;padding:8px 18px;cursor:pointer;border:1px solid transparent}}#ckOk{{background:#B8934A;color:#0B1A38}}#ckNo{{background:transparent;color:#E6ECF6;border-color:rgba(230,236,246,.4)}}@media(max-width:640px){{#ckb{{flex-direction:column;align-items:stretch;text-align:center;padding:15px}}#ckb .ckbtns{{justify-content:center}}}}</style>
 <div id="ckb" role="region" aria-label="cookie"><p id="ckt"></p><div class="ckbtns"><button id="ckOk"></button><button id="ckNo"></button></div></div>

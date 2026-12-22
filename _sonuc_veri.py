@@ -10,7 +10,7 @@ ayracla gosterilir (_build.py). Yabanci dil metinleri: _sonuc_i18n.py.
 SONUC_BACAK_LENFODEM = {
     "yayinda": True,
     "baslik": "Bacakta lenfödem: cerrahi öncesi ve sonrası",
-    "aciklama": "Hastalarımızın cerrahi öncesi ve sonrası görünümleri.",
+    "aciklama": "",
     "konu": "Bacakta lenfödem (alt ekstremite lenfödemi)",
     "vakalar": [
         {"ad": "Olgu 1 · Sol Bacakta Jinekolojik Kanser Ameliyatına ve Radyoterapiye Bağlı İleri Evre Lenfödem",
@@ -34,7 +34,7 @@ SONUC_BACAK_LENFODEM = {
 SONUC_HIDRADENIT = {
     "yayinda": True,
     "baslik": "Hidradenit: cerrahi öncesi ve sonrası",
-    "aciklama": "Hastalarımızın cerrahi öncesi ve sonrası görünümleri.",
+    "aciklama": "",
     "konu": "Hidradenitis suppurativa",
     "vakalar": [
         {"ad": "Olgu 1 · Koltuk Altında İleri Evre Hidradenit",
@@ -47,10 +47,11 @@ SONUC_HIDRADENIT = {
                      "alt": "Koltuk altı hidradenit cerrahisi sonrası: hastalıklı bölgenin çıkarılıp onarıldığı, iyileşmiş koltuk altı"}},
         {"ad": "Olgu 2 · Sakral Bölgede Hidradenit Zemininde Gelişmiş Cilt Kanseri",
          "islem": "Eksizyon ve Bölgesel Doku ile Onarım",
-         "oncesi": {"src": "assets/sonuc/sakral-hidradenit-kanser-b-oncesi", "w": 600, "h": 800,
+         "genis": True,   # yatay, kirpilmadan ayri satirda
+         "oncesi": {"src": "assets/sonuc/sakral-hidradenit-kanser-genis-oncesi", "w": 1100, "h": 731,
                     "tarih": "7 Ocak 2008", "iso": "2008-01-07", "etiket": "Cerrahi öncesi",
                     "alt": "Sakral bölgede uzun süreli hidradenit zemininde gelişmiş cilt kanseri; ameliyat sınırları işaretlenmiş — cerrahi öncesi görünüm"},
-         "sonrasi": {"src": "assets/sonuc/sakral-hidradenit-kanser-b-sonrasi", "w": 600, "h": 800,
+         "sonrasi": {"src": "assets/sonuc/sakral-hidradenit-kanser-genis-sonrasi", "w": 1100, "h": 898,
                      "tarih": "7 Temmuz 2008", "iso": "2008-07-07", "etiket": "Cerrahi sonrası",
                      "alt": "Sakral bölgede eksizyon ve bölgesel doku ile onarım sonrası iyileşmiş bölge — cerrahi sonrası görünüm"}},
     ],

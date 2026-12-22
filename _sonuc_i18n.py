@@ -25,7 +25,7 @@ UI = {
 
 SAYFA = {
  "hidradenit": {
-  "en": {"baslik": "Hidradenitis: before and after surgery", "aciklama": "Before and after surgery in our patients.",
+  "en": {"baslik": "Hidradenitis: before and after surgery", "aciklama": "",
          "konu": "Hidradenitis suppurativa",
          "vakalar": [
           {"ad": "Case 1 · Advanced Axillary Hidradenitis", "islem": "Wide Excision and Reconstruction",
@@ -34,7 +34,7 @@ SAYFA = {
           {"ad": "Case 2 · Skin Cancer Arising in Sacral Hidradenitis", "islem": "Excision and Reconstruction with Regional Tissue",
            "oncesi": {"etiket": "Before surgery", "tarih": "7 January 2008", "alt": "Skin cancer arising in long-standing sacral hidradenitis, surgical margins marked — before surgery"},
            "sonrasi": {"etiket": "After surgery", "tarih": "7 July 2008", "alt": "Sacral region after excision and reconstruction with regional tissue, healed — after surgery"}}]},
-  "de": {"baslik": "Hidradenitis: vor und nach der Operation", "aciklama": "Unsere Patientinnen und Patienten vor und nach der Operation.",
+  "de": {"baslik": "Hidradenitis: vor und nach der Operation", "aciklama": "",
          "konu": "Hidradenitis suppurativa",
          "vakalar": [
           {"ad": "Fall 1 · Fortgeschrittene Hidradenitis der Achsel", "islem": "Weite Exzision und Rekonstruktion",
@@ -43,7 +43,7 @@ SAYFA = {
           {"ad": "Fall 2 · Hautkrebs auf dem Boden einer sakralen Hidradenitis", "islem": "Exzision und Rekonstruktion mit regionalem Gewebe",
            "oncesi": {"etiket": "Vor der Operation", "tarih": "7. Januar 2008", "alt": "Hautkrebs auf dem Boden einer langjährigen sakralen Hidradenitis, Resektionsgrenzen markiert — vor der Operation"},
            "sonrasi": {"etiket": "Nach der Operation", "tarih": "7. Juli 2008", "alt": "Sakralregion nach Exzision und Rekonstruktion mit regionalem Gewebe, abgeheilt — nach der Operation"}}]},
-  "ru": {"baslik": "Гидраденит: до и после операции", "aciklama": "Наши пациенты до и после операции.",
+  "ru": {"baslik": "Гидраденит: до и после операции", "aciklama": "",
          "konu": "Гнойный гидраденит",
          "vakalar": [
           {"ad": "Случай 1 · Запущенный гидраденит подмышечной области", "islem": "Широкое иссечение и реконструкция",
@@ -52,7 +52,7 @@ SAYFA = {
           {"ad": "Случай 2 · Рак кожи на фоне гидраденита крестцовой области", "islem": "Иссечение и реконструкция местными тканями",
            "oncesi": {"etiket": "До операции", "tarih": "7 января 2008 г.", "alt": "Рак кожи на фоне длительного гидраденита крестцовой области, границы иссечения отмечены — до операции"},
            "sonrasi": {"etiket": "После операции", "tarih": "7 июля 2008 г.", "alt": "Крестцовая область после иссечения и реконструкции местными тканями — после операции"}}]},
-  "ar": {"baslik": "التهاب الغدد العرقية القيحي: قبل الجراحة وبعدها", "aciklama": "مرضانا قبل الجراحة وبعدها.",
+  "ar": {"baslik": "التهاب الغدد العرقية القيحي: قبل الجراحة وبعدها", "aciklama": "",
          "konu": "التهاب الغدد العرقية القيحي",
          "vakalar": [
           {"ad": "الحالة 1 · التهاب الغدد العرقية القيحي المتقدم في الإبط", "islem": "استئصال واسع وترميم",
@@ -65,7 +65,7 @@ SAYFA = {
 
  "bacakta-lenfodem": {
   "en": {"baslik": "Leg lymphedema: before and after surgery",
-         "aciklama": "Before and after surgery in our patients.",
+         "aciklama": "",
          "konu": "Lymphedema of the leg (lower limb lymphedema)",
          "vakalar": [
           {"ad": "Case 1 · Advanced Lymphedema of the Left Leg After Gynecological Cancer Surgery and Radiotherapy",
@@ -79,7 +79,7 @@ SAYFA = {
            "sonrasi": {"etiket": "After surgery", "tarih": "24 November 2026",
                        "alt": "Primary lymphedema of the left leg after surgery: less swelling at the ankle and top of the foot — both legs from the front"}}]},
   "de": {"baslik": "Lymphödem des Beins: vor und nach der Operation",
-         "aciklama": "Unsere Patientinnen und Patienten vor und nach der Operation.",
+         "aciklama": "",
          "konu": "Lymphödem des Beins (Lymphödem der unteren Extremität)",
          "vakalar": [
           {"ad": "Fall 1 · Fortgeschrittenes Lymphödem des linken Beins nach gynäkologischer Krebsoperation und Strahlentherapie",
@@ -93,7 +93,7 @@ SAYFA = {
            "sonrasi": {"etiket": "Nach der Operation", "tarih": "24. November 2026",
                        "alt": "Primäres Lymphödem des linken Beins nach der Operation: geringere Schwellung an Knöchel und Fußrücken — beide Beine von vorn"}}]},
   "ru": {"baslik": "Лимфедема ноги: до и после операции",
-         "aciklama": "Наши пациенты до и после операции.",
+         "aciklama": "",
          "konu": "Лимфедема ноги (лимфедема нижней конечности)",
          "vakalar": [
           {"ad": "Случай 1 · Запущенная лимфедема левой ноги после операции по поводу гинекологического рака и лучевой терапии",
@@ -107,7 +107,7 @@ SAYFA = {
            "sonrasi": {"etiket": "После операции", "tarih": "24 ноября 2026 г.",
                        "alt": "Первичная лимфедема левой ноги после операции: уменьшение отёка в области лодыжки и тыла стопы — обе ноги спереди"}}]},
   "ar": {"baslik": "الوذمة اللمفية في الساق: قبل الجراحة وبعدها",
-         "aciklama": "مرضانا قبل الجراحة وبعدها.",
+         "aciklama": "",
          "konu": "الوذمة اللمفية في الساق (الطرف السفلي)",
          "vakalar": [
           {"ad": "الحالة 1 · وذمة لمفية متقدمة في الساق اليسرى بعد جراحة سرطان نسائي وعلاج إشعاعي",

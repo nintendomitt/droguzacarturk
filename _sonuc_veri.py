@@ -48,10 +48,10 @@ SONUC_HIDRADENIT = {
         {"ad": "Olgu 2 · Sakral Bölgede Hidradenit Zemininde Gelişmiş Cilt Kanseri",
          "islem": "Eksizyon ve Bölgesel Doku ile Onarım",
          "genis": True,   # yatay, kirpilmadan ayri satirda
-         "oncesi": {"src": "assets/sonuc/sakral-hidradenit-kanser-genis-oncesi", "w": 1100, "h": 731,
+         "oncesi": {"src": "assets/sonuc/sakral-hidradenit-kanser-genis2-oncesi", "w": 1100, "h": 731,
                     "tarih": "7 Ocak 2008", "iso": "2008-01-07", "etiket": "Cerrahi öncesi",
                     "alt": "Sakral bölgede uzun süreli hidradenit zemininde gelişmiş cilt kanseri; ameliyat sınırları işaretlenmiş — cerrahi öncesi görünüm"},
-         "sonrasi": {"src": "assets/sonuc/sakral-hidradenit-kanser-genis-sonrasi", "w": 1100, "h": 898,
+         "sonrasi": {"src": "assets/sonuc/sakral-hidradenit-kanser-genis2-sonrasi", "w": 1100, "h": 731,
                      "tarih": "7 Temmuz 2008", "iso": "2008-07-07", "etiket": "Cerrahi sonrası",
                      "alt": "Sakral bölgede eksizyon ve bölgesel doku ile onarım sonrası iyileşmiş bölge — cerrahi sonrası görünüm"}},
     ],

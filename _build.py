@@ -343,7 +343,8 @@ def render(p, lg, index, avail):
                 if i:
                     parca.append('<div class="ba-ayrac" role="separator" aria-hidden="true"></div>')
                 parca.append(f'<div class="ba-vaka{tam}">'
-                             f'<p class="ba-vaka-ad">{v.get("ad", "")}</p>'
+                             f'<p class="ba-vaka-ad">{v.get("ad", "")}'
+                             + (f'<span class="ba-vaka-islem">{v["islem"]}</span>' if v.get("islem") else "") + '</p>'
                              f'<div class="ba-grid">'
                              f'{_fig(v["oncesi"], "pre")}{_fig(v["sonrasi"], "post")}</div></div>')
             return '<div class="ba-vakalar">' + "".join(parca) + '</div>'
@@ -473,7 +474,7 @@ def render(p, lg, index, avail):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@300;400;500;600{arfont}&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{A}assets/page.css?v=20261218">
+<link rel="stylesheet" href="{A}assets/page.css?v=20261222">
 <script type="application/ld+json">{jsonld(p, lg, url)}</script>
 <style>#ckb{{position:fixed;left:0;right:0;bottom:0;z-index:9999;background:#0B1A38;color:#E6ECF6;padding:14px 18px;display:none;gap:14px;align-items:center;justify-content:center;flex-wrap:wrap;font-size:.86rem;line-height:1.5;box-shadow:0 -2px 18px rgba(0,0,0,.22)}}#ckb p{{margin:0;max-width:62ch}}#ckb .ckbtns{{display:flex;gap:9px;flex:none}}#ckb button{{font:inherit;font-weight:600;border-radius:999px;padding:8px 18px;cursor:pointer;border:1px solid transparent}}#ckOk{{background:#B8934A;color:#0B1A38}}#ckNo{{background:transparent;color:#E6ECF6;border-color:rgba(230,236,246,.4)}}@media(max-width:640px){{#ckb{{flex-direction:column;align-items:stretch;text-align:center;padding:15px}}#ckb .ckbtns{{justify-content:center}}}}</style>
 <div id="ckb" role="region" aria-label="cookie"><p id="ckt"></p><div class="ckbtns"><button id="ckOk"></button><button id="ckNo"></button></div></div>

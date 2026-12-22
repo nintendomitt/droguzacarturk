@@ -14,23 +14,16 @@ Semrush TR: hidradenitis supurativa 6.600/ay (KD 19) · hidradenit 1.000 (16)
             hidradenit nedir 720 (15) · ter bezi iltihabi 590 (25)
             koltuk alti ciban 390 (23) · akne inversa 110 (21)
 """
+from _sonuc_veri import SONUC_HIDRADENIT
 
 HIDRADENIT = [{
  "key": "hidradenit",
- "modified": {"tr": "2026-10-16", "en": "2026-10-16", "de": "2026-10-16", "ru": "2026-10-16", "ar": "2026-10-16"},
+ "modified": {"tr": "2026-12-22", "en": "2026-12-22", "de": "2026-12-22", "ru": "2026-12-22", "ar": "2026-12-22"},
  # Öncesi-sonrası (Sağlık Hizmetlerinde Tanıtım ve Bilgilendirme Faaliyetleri Hk. Yönetmelik,
  # RG 12.11.2025/33075, m.7). Yayın şartları: hastadan Ek-1 Onam Formu alınmış olmalı (m.7/1-b),
  # işlem tarihi + her iki çekim tarihi yazılmalı (m.7/1-f), rötuş/filtre yok (m.7/1-e),
  # zorunlu uyarı metni (m.7/1-k) şablonda sabit. "yayinda": True yapılana kadar sayfada görünmez.
- "sonuc": {"yayinda": True,
-           "baslik": "Koltuk altı hidradenitinde geniş eksizyon ve onarım",
-           "aciklama": "İleri evre koltuk altı hidradenitinde hastalıklı bölgenin bütünüyle çıkarılıp onarıldığı bir hastamızın tedavi öncesi ve sonrası görünümü.",
-           "islem_tarihi": "Ekim 2015",
-           "konu": "Hidradenitis suppurativa (koltuk altı hidradeniti)",
-           "oncesi": {"src": "assets/sonuc/koltuk-alti-hidradenit-tedavi-oncesi", "w": 600, "h": 800, "tarih": "15 Ekim 2015", "iso": "2015-10-15", "etiket": "Tedavi öncesi",
-                      "alt": "Koltuk altında ileri evre hidradenit (koltuk altı çıbanı): şişlik, apse ve akıntılı kanallar — tedavi öncesi görünüm"},
-           "sonrasi": {"src": "assets/sonuc/koltuk-alti-hidradenit-tedavi-sonrasi", "w": 600, "h": 800, "tarih": "29 Ekim 2016", "iso": "2016-10-29", "etiket": "Tedavi sonrası",
-                       "alt": "Koltuk altı hidradenit tedavisi sonrası: hastalıklı bölgenin çıkarılıp onarıldığı, iyileşmiş koltuk altı"}},
+ "sonuc": SONUC_HIDRADENIT,
  "authority": "Hidradenitis süpürativanın ileri evresinde tek kalıcı çözüm geniş eksizyon ve ardından yapılan rekonstrüksiyondur. Bu, tekrarlayan apse drenajından tamamen farklı bir cerrahidir: hastalıklı ter bezi alanının bütünüyle çıkarılması ve oluşan geniş defektin flep ya da greftle kapatılması gerekir. Doç. Dr. Acartürk'ün serbest doku aktarımı ve flep cerrahisindeki pratiği, koltuk altı ve kasık gibi hareketli bölgelerde kontraktür bırakmayan kapama planlaması için belirleyicidir.",
  "creds": ["University of Pittsburgh'da 600+ mikrocerrahi ve flep vakası",
            "Yanık sonrası skar-kontraktür rekonstrüksiyonu deneyimi",

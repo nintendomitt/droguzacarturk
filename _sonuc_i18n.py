@@ -25,55 +25,64 @@ UI = {
 
 SAYFA = {
  "hidradenit": {
-  "en": {"baslik": "Wide excision and reconstruction for axillary hidradenitis",
-         "aciklama": "Before and after treatment in a patient with advanced axillary hidradenitis suppurativa, in whom the entire diseased area was removed and reconstructed.",
-         "konu": "Hidradenitis suppurativa (axillary)", "islem_tarihi": "October 2015",
-         "oncesi": {"etiket": "Before treatment", "tarih": "15 October 2015",
-                    "alt": "Advanced hidradenitis suppurativa of the armpit: swelling, abscesses and draining tracts — before treatment"},
-         "sonrasi": {"etiket": "After treatment", "tarih": "29 October 2016",
-                     "alt": "Armpit after hidradenitis surgery: the diseased area removed and reconstructed, healed armpit"}},
-  "de": {"baslik": "Weite Exzision und Rekonstruktion bei Hidradenitis der Achsel",
-         "aciklama": "Vor und nach der Behandlung bei einem Patienten mit fortgeschrittener Hidradenitis suppurativa der Achsel, bei dem das gesamte erkrankte Areal entfernt und rekonstruiert wurde.",
-         "konu": "Hidradenitis suppurativa (Achsel)", "islem_tarihi": "Oktober 2015",
-         "oncesi": {"etiket": "Vor der Behandlung", "tarih": "15. Oktober 2015",
-                    "alt": "Fortgeschrittene Hidradenitis suppurativa der Achsel: Schwellung, Abszesse und nässende Gänge — vor der Behandlung"},
-         "sonrasi": {"etiket": "Nach der Behandlung", "tarih": "29. Oktober 2016",
-                     "alt": "Achsel nach Hidradenitis-Operation: erkranktes Areal entfernt und rekonstruiert, abgeheilt"}},
-  "ru": {"baslik": "Широкое иссечение и реконструкция при гидрадените подмышечной области",
-         "aciklama": "До и после лечения у пациента с запущенным гнойным гидраденитом подмышечной области, у которого вся поражённая зона была удалена и восстановлена.",
-         "konu": "Гнойный гидраденит (подмышечная область)", "islem_tarihi": "октябрь 2015 г.",
-         "oncesi": {"etiket": "До лечения", "tarih": "15 октября 2015 г.",
-                    "alt": "Запущенный гнойный гидраденит подмышечной области: отёк, абсцессы и свищевые ходы — до лечения"},
-         "sonrasi": {"etiket": "После лечения", "tarih": "29 октября 2016 г.",
-                     "alt": "Подмышечная область после операции по поводу гидраденита: поражённая зона удалена и восстановлена"}},
-  "ar": {"baslik": "الاستئصال الواسع والترميم في التهاب الغدد العرقية القيحي في الإبط",
-         "aciklama": "قبل العلاج وبعده لدى مريض مصاب بالتهاب الغدد العرقية القيحي المتقدم في الإبط، أُزيلت لديه المنطقة المصابة كاملةً ورُمّمت.",
-         "konu": "التهاب الغدد العرقية القيحي (الإبط)", "islem_tarihi": "أكتوبر 2015",
-         "oncesi": {"etiket": "قبل العلاج", "tarih": "15 أكتوبر 2015",
-                    "alt": "التهاب الغدد العرقية القيحي المتقدم في الإبط: تورم وخراجات وأنفاق مفرزة — قبل العلاج"},
-         "sonrasi": {"etiket": "بعد العلاج", "tarih": "29 أكتوبر 2016",
-                     "alt": "الإبط بعد جراحة التهاب الغدد العرقية: أُزيلت المنطقة المصابة ورُمّمت والتأم الجرح"}},
+  "en": {"baslik": "Hidradenitis: before and after surgery", "aciklama": "Before and after surgery in our patients.",
+         "konu": "Hidradenitis suppurativa",
+         "vakalar": [
+          {"ad": "Case 1 · Advanced Axillary Hidradenitis", "islem": "Wide Excision and Reconstruction",
+           "oncesi": {"etiket": "Before surgery", "tarih": "15 October 2015", "alt": "Advanced hidradenitis suppurativa of the armpit: swelling, abscesses and draining tracts — before surgery"},
+           "sonrasi": {"etiket": "After surgery", "tarih": "29 October 2016", "alt": "Armpit after hidradenitis surgery: the diseased area removed and reconstructed, healed armpit"}},
+          {"ad": "Case 2 · Skin Cancer Arising in Sacral Hidradenitis", "islem": "Excision and Reconstruction with Regional Tissue",
+           "oncesi": {"etiket": "Before surgery", "tarih": "7 January 2008", "alt": "Skin cancer arising in long-standing sacral hidradenitis, surgical margins marked — before surgery"},
+           "sonrasi": {"etiket": "After surgery", "tarih": "7 July 2008", "alt": "Sacral region after excision and reconstruction with regional tissue, healed — after surgery"}}]},
+  "de": {"baslik": "Hidradenitis: vor und nach der Operation", "aciklama": "Unsere Patientinnen und Patienten vor und nach der Operation.",
+         "konu": "Hidradenitis suppurativa",
+         "vakalar": [
+          {"ad": "Fall 1 · Fortgeschrittene Hidradenitis der Achsel", "islem": "Weite Exzision und Rekonstruktion",
+           "oncesi": {"etiket": "Vor der Operation", "tarih": "15. Oktober 2015", "alt": "Fortgeschrittene Hidradenitis suppurativa der Achsel: Schwellung, Abszesse und nässende Gänge — vor der Operation"},
+           "sonrasi": {"etiket": "Nach der Operation", "tarih": "29. Oktober 2016", "alt": "Achsel nach Hidradenitis-Operation: erkranktes Areal entfernt und rekonstruiert, abgeheilt"}},
+          {"ad": "Fall 2 · Hautkrebs auf dem Boden einer sakralen Hidradenitis", "islem": "Exzision und Rekonstruktion mit regionalem Gewebe",
+           "oncesi": {"etiket": "Vor der Operation", "tarih": "7. Januar 2008", "alt": "Hautkrebs auf dem Boden einer langjährigen sakralen Hidradenitis, Resektionsgrenzen markiert — vor der Operation"},
+           "sonrasi": {"etiket": "Nach der Operation", "tarih": "7. Juli 2008", "alt": "Sakralregion nach Exzision und Rekonstruktion mit regionalem Gewebe, abgeheilt — nach der Operation"}}]},
+  "ru": {"baslik": "Гидраденит: до и после операции", "aciklama": "Наши пациенты до и после операции.",
+         "konu": "Гнойный гидраденит",
+         "vakalar": [
+          {"ad": "Случай 1 · Запущенный гидраденит подмышечной области", "islem": "Широкое иссечение и реконструкция",
+           "oncesi": {"etiket": "До операции", "tarih": "15 октября 2015 г.", "alt": "Запущенный гнойный гидраденит подмышечной области: отёк, абсцессы и свищевые ходы — до операции"},
+           "sonrasi": {"etiket": "После операции", "tarih": "29 октября 2016 г.", "alt": "Подмышечная область после операции по поводу гидраденита: поражённая зона удалена и восстановлена"}},
+          {"ad": "Случай 2 · Рак кожи на фоне гидраденита крестцовой области", "islem": "Иссечение и реконструкция местными тканями",
+           "oncesi": {"etiket": "До операции", "tarih": "7 января 2008 г.", "alt": "Рак кожи на фоне длительного гидраденита крестцовой области, границы иссечения отмечены — до операции"},
+           "sonrasi": {"etiket": "После операции", "tarih": "7 июля 2008 г.", "alt": "Крестцовая область после иссечения и реконструкции местными тканями — после операции"}}]},
+  "ar": {"baslik": "التهاب الغدد العرقية القيحي: قبل الجراحة وبعدها", "aciklama": "مرضانا قبل الجراحة وبعدها.",
+         "konu": "التهاب الغدد العرقية القيحي",
+         "vakalar": [
+          {"ad": "الحالة 1 · التهاب الغدد العرقية القيحي المتقدم في الإبط", "islem": "استئصال واسع وترميم",
+           "oncesi": {"etiket": "قبل الجراحة", "tarih": "15 أكتوبر 2015", "alt": "التهاب الغدد العرقية القيحي المتقدم في الإبط: تورم وخراجات وأنفاق مفرزة — قبل الجراحة"},
+           "sonrasi": {"etiket": "بعد الجراحة", "tarih": "29 أكتوبر 2016", "alt": "الإبط بعد جراحة التهاب الغدد العرقية: أُزيلت المنطقة المصابة ورُمّمت والتأم الجرح"}},
+          {"ad": "الحالة 2 · سرطان جلد نشأ على أرضية التهاب الغدد العرقية في المنطقة العجزية", "islem": "استئصال وترميم بأنسجة موضعية",
+           "oncesi": {"etiket": "قبل الجراحة", "tarih": "7 يناير 2008", "alt": "سرطان جلد على أرضية التهاب مزمن للغدد العرقية في المنطقة العجزية مع تحديد حدود الاستئصال — قبل الجراحة"},
+           "sonrasi": {"etiket": "بعد الجراحة", "tarih": "7 يوليو 2008", "alt": "المنطقة العجزية بعد الاستئصال والترميم بأنسجة موضعية — بعد الجراحة"}}]},
  },
+
  "bacakta-lenfodem": {
   "en": {"baslik": "Leg lymphedema: before and after surgery",
-         "aciklama": "Before and after surgery in two of our patients with leg lymphedema.",
+         "aciklama": "Before and after surgery in our patients.",
          "konu": "Lymphedema of the leg (lower limb lymphedema)",
          "vakalar": [
-          {"ad": "Case 1 · Advanced leg lymphedema",
+          {"ad": "Case 1 · Advanced Lymphedema of the Left Leg After Gynecological Cancer Surgery and Radiotherapy",
            "oncesi": {"etiket": "Before surgery", "tarih": "23 January 2023",
                       "alt": "Advanced leg lymphedema: marked swelling and skin folds from knee to ankle — before surgery"},
            "sonrasi": {"etiket": "After surgery", "tarih": "28 October 2024",
                        "alt": "Leg lymphedema after surgery: reduced leg volume with clearer knee and calf contours"}},
-          {"ad": "Case 2 · Primary lymphedema of the left leg",
+          {"ad": "Case 2 · Primary Lymphedema of the Left Leg",
            "oncesi": {"etiket": "Before surgery", "tarih": "5 October 2026",
                       "alt": "Primary lymphedema of the left leg: swelling from below the knee to the top of the foot with an ankle skin fold — before surgery, both legs from the front"},
            "sonrasi": {"etiket": "After surgery", "tarih": "24 November 2026",
                        "alt": "Primary lymphedema of the left leg after surgery: less swelling at the ankle and top of the foot — both legs from the front"}}]},
   "de": {"baslik": "Lymphödem des Beins: vor und nach der Operation",
-         "aciklama": "Vor und nach der Operation bei zwei unserer Patienten mit Beinlymphödem.",
+         "aciklama": "Unsere Patientinnen und Patienten vor und nach der Operation.",
          "konu": "Lymphödem des Beins (Lymphödem der unteren Extremität)",
          "vakalar": [
-          {"ad": "Fall 1 · Fortgeschrittenes Beinlymphödem",
+          {"ad": "Fall 1 · Fortgeschrittenes Lymphödem des linken Beins nach gynäkologischer Krebsoperation und Strahlentherapie",
            "oncesi": {"etiket": "Vor der Operation", "tarih": "23. Januar 2023",
                       "alt": "Fortgeschrittenes Beinlymphödem: deutliche Schwellung und Hautfalten vom Knie bis zum Knöchel — vor der Operation"},
            "sonrasi": {"etiket": "Nach der Operation", "tarih": "28. Oktober 2024",
@@ -84,10 +93,10 @@ SAYFA = {
            "sonrasi": {"etiket": "Nach der Operation", "tarih": "24. November 2026",
                        "alt": "Primäres Lymphödem des linken Beins nach der Operation: geringere Schwellung an Knöchel und Fußrücken — beide Beine von vorn"}}]},
   "ru": {"baslik": "Лимфедема ноги: до и после операции",
-         "aciklama": "До и после операции у двух наших пациентов с лимфедемой ноги.",
+         "aciklama": "Наши пациенты до и после операции.",
          "konu": "Лимфедема ноги (лимфедема нижней конечности)",
          "vakalar": [
-          {"ad": "Случай 1 · Запущенная лимфедема ноги",
+          {"ad": "Случай 1 · Запущенная лимфедема левой ноги после операции по поводу гинекологического рака и лучевой терапии",
            "oncesi": {"etiket": "До операции", "tarih": "23 января 2023 г.",
                       "alt": "Запущенная лимфедема ноги: выраженный отёк и кожные складки от колена до лодыжки — до операции"},
            "sonrasi": {"etiket": "После операции", "tarih": "28 октября 2024 г.",
@@ -98,10 +107,10 @@ SAYFA = {
            "sonrasi": {"etiket": "После операции", "tarih": "24 ноября 2026 г.",
                        "alt": "Первичная лимфедема левой ноги после операции: уменьшение отёка в области лодыжки и тыла стопы — обе ноги спереди"}}]},
   "ar": {"baslik": "الوذمة اللمفية في الساق: قبل الجراحة وبعدها",
-         "aciklama": "قبل الجراحة وبعدها لدى اثنين من مرضانا المصابين بالوذمة اللمفية في الساق.",
+         "aciklama": "مرضانا قبل الجراحة وبعدها.",
          "konu": "الوذمة اللمفية في الساق (الطرف السفلي)",
          "vakalar": [
-          {"ad": "الحالة 1 · وذمة لمفية متقدمة في الساق",
+          {"ad": "الحالة 1 · وذمة لمفية متقدمة في الساق اليسرى بعد جراحة سرطان نسائي وعلاج إشعاعي",
            "oncesi": {"etiket": "قبل الجراحة", "tarih": "23 يناير 2023",
                       "alt": "وذمة لمفية متقدمة في الساق: تورم واضح وطيات جلدية من الركبة إلى الكاحل — قبل الجراحة"},
            "sonrasi": {"etiket": "بعد الجراحة", "tarih": "28 أكتوبر 2024",
@@ -137,8 +146,9 @@ def yerel(so, key, lg):
         vs = []
         for v, tvv in zip(so["vakalar"], tv):
             nv = dict(v)
-            if "ad" in tvv:
-                nv["ad"] = tvv["ad"]
+            for _f in ("ad", "islem"):
+                if _f in tvv:
+                    nv[_f] = tvv[_f]
             for k in ("oncesi", "sonrasi"):
                 d = dict(v[k]); d.update(tvv[k]); nv[k] = d
             vs.append(nv)

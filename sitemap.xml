@@ -1855,9 +1855,15 @@
   </url>
   <url>
     <loc>https://www.droguzacarturk.com/blog/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.droguzacarturk.com/blog/lipodemde-morarma.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://www.droguzacarturk.com/blog/lenfodemde-agirlik-kaldirmak.html</loc>
@@ -2539,8 +2545,13 @@
   </url>
   <url>
     <loc>https://www.droguzacarturk.com/de/blog/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.droguzacarturk.com/de/blog/lipoedem-op-was-wird-gemacht.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://www.droguzacarturk.com/de/blog/lymphknotentransfer.html</loc>
